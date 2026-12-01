@@ -210,6 +210,7 @@ body.view .day:hover{background:transparent}
 .tl-day{margin-bottom:14px}
 .tl-dh{display:flex;align-items:baseline;gap:8px;margin:0 0 6px;font-size:14px;font-weight:650}
 .tl-dh small{color:var(--mu);font-weight:400}
+.tl-dh .btn{margin-left:auto;font-weight:400}
 .tl-day.today .tl-dh .d{background:var(--ac);color:var(--onac);border-radius:99px;padding:1px 10px}
 .tl-card{display:flex;gap:12px;align-items:flex-start;background:var(--sf);border:1px solid var(--ln);border-left:4px solid var(--mu);border-radius:8px;padding:9px 12px;margin-bottom:6px;cursor:pointer}
 .tl-card:hover{border-color:var(--ac)}
@@ -236,6 +237,7 @@ body.view .day:hover{background:transparent}
 .tl-lk a{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;text-decoration:none;color:var(--ac);border:1px solid color-mix(in srgb,var(--ac) 45%,var(--ln));border-radius:6px;padding:3px 10px;background:var(--sf)}
 .tl-lk a:hover{background:color-mix(in srgb,var(--ac) 10%,var(--sf))}
 .tl-lk .no{font-size:12px;color:var(--mu)}
+.tl-meta .wa{margin-left:auto}
 .tl-dt{flex:none;width:64px;text-align:center;line-height:1.15}
 .tl-dt b{display:block;font-size:20px}.tl-dt small{display:block;color:var(--mu);font-size:11px}
 .tl-th{display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:16px;font-weight:650}
@@ -1138,6 +1140,7 @@ function tlCard(x,cf,showDate){
    +'<div class="tl-meta">'+(t.length?t.map(function(n){var bad=cf[x.id+"|"+n.toLowerCase()];return'<span class="tl-tal'+(bad?" cf":"")+'"'+(bad?' title="Bentrok: talent ini punya jadwal lain di jam yang sama"':"")+'><span class="tl-av">'+esc(tlIni(n))+"</span>"+esc(n)+(bad?" ⚠":"")+"</span>"}).join(""):'<span class="tag warn">Talent belum diisi</span>')
    +(it&&it.pillar?'<span class="tag">'+esc(it.pillar)+"</span>":"")
    +(it&&it.date?'<span class="tag">Posting '+esc(it.date.slice(8)+"/"+it.date.slice(5,7))+"</span>":"")
+   +(canEdit&&t.length?'<button type="button" class="btn sm wa" data-ws="'+esc(x.id)+'" title="Salin pesan jadwal syuting ini untuk dikirim ke talent lewat WhatsApp">Salin WA</button>':"")
    +"</div>"+tlLinks(it)+"</div></div>";
 }
 function tlRender(){
@@ -1160,7 +1163,7 @@ function tlRender(){
     }).join("");
   }else html=days.map(function(k){
     var d=tlPd(k);
-    return'<div class="tl-day'+(k===td?" today":"")+'"><h3 class="tl-dh"><span class="d">'+TLDAY[d.getDay()]+", "+d.getDate()+" "+MON[d.getMonth()]+"</span><small>"+g[k].length+" konten</small></h3>"+g[k].map(function(x){return tlCard(x,cf,false)}).join("")+"</div>";
+    return'<div class="tl-day'+(k===td?" today":"")+'"><h3 class="tl-dh"><span class="d">'+TLDAY[d.getDay()]+", "+d.getDate()+" "+MON[d.getMonth()]+"</span><small>"+g[k].length+" konten</small>"+(canEdit?'<button type="button" class="btn sm" data-wd="'+k+'" title="Salin daftar syuting hari ini untuk WhatsApp">Salin WA</button>':"")+"</h3>"+g[k].map(function(x){return tlCard(x,cf,false)}).join("")+"</div>";
   }).join("");
   $("tllist").innerHTML=html||'<div class="empty">Belum ada jadwal syuting'+(ft?" untuk "+esc(ft):"")+" di periode ini."+(canEdit?" Klik + Jadwal syuting untuk mulai.":"")+"</div>";
   $("tlgd").setAttribute("aria-pressed",tlGrp==="d");$("tlgt").setAttribute("aria-pressed",tlGrp==="t");
@@ -1186,7 +1189,9 @@ $("tluq").oninput=tlRender;
 $("tlgd").onclick=function(){tlGrp="d";tlRender()};$("tlgt").onclick=function(){tlGrp="t";tlRender()};
 $("tllist").onclick=function(e){
   var w=e.target.closest("[data-wa]");if(w){tvCopy(w,tvText(w.dataset.wa));return}
+  var dd=e.target.closest("[data-wd]");if(dd){tvCopy(dd,tvTextDay(dd.dataset.wd));return}
   var k=e.target.closest("[data-tk]");if(k){tvCopy(k,tvLink(k.dataset.tk));return}
+  var s=e.target.closest("[data-ws]");if(s){var y=shoots.find(function(z){return String(z.id)===String(s.dataset.ws)});if(y)tvCopy(s,tvTextOne(y));return}
   if(e.target.closest("a"))return;var c=e.target.closest(".tl-card");if(c)tlOpen(c.dataset.id)};
 $("tllist").onkeydown=function(e){if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("tl-card")){e.preventDefault();tlOpen(e.target.dataset.id)}};
 $("tlun").onclick=function(e){var b=e.target.closest("[data-u]");if(b)tlOpen(null,b.dataset.u)};
@@ -1289,6 +1294,26 @@ function tvText(n){
     t+="\n";
   });
   return t+"\nLihat semua jadwal kamu: "+tvLink(n)+"\nSampai ketemu di lokasi ya! 🙌";
+}
+// BARU: teks untuk satu jadwal syuting (dialamatkan ke semua talent di jadwal itu)
+function tvTextOne(x){
+  var it=byId(x.content_id),d=tlPd(x.shoot_date),t=tlTals(x),
+  s="Halo "+t.join(", ")+" 👋\nReminder jadwal syuting PowerPhysio:\n\n📅 *"+TLDAY[d.getDay()]+", "+d.getDate()+" "+MON[d.getMonth()]+" "+d.getFullYear()+(x.shoot_time?" · "+x.shoot_time:"")+"*\n🎬 "+(it?it.title:"Konten");
+  if(t.length>1)s+="\n👥 Talent: "+t.join(", ");
+  tvLinks(it).forEach(function(a){s+="\n"+(a[0]==="Brief"?"📄 ":"🔗 ")+a[0]+": "+a[1]});
+  return s+"\n\nSampai ketemu di lokasi ya! 🙌";
+}
+// BARU: daftar syuting satu hari (jam, konten, talent, brief, referensi), tanpa kata-kata reminder
+function tvTextDay(k){
+  var d=tlPd(k),
+  l=shoots.filter(function(x){return x.shoot_date===k}).sort(function(a,c){return(a.shoot_time||"99:99")<(c.shoot_time||"99:99")?-1:1}),
+  t="*"+TLDAY[d.getDay()]+", "+d.getDate()+" "+MON[d.getMonth()]+" "+d.getFullYear()+"*";
+  l.forEach(function(x){
+    var it=byId(x.content_id),w=tlTals(x);
+    t+="\n\n"+(x.shoot_time?x.shoot_time+" · ":"")+(it?it.title:"Konten")+"\n👥 "+(w.length?w.join(", "):"(talent belum diisi)");
+    tvLinks(it).forEach(function(a){t+="\n"+(a[0]==="Brief"?"📄 ":"🔗 ")+a[0]+": "+a[1]});
+  });
+  return t;
 }
 function tvCopy(btn,txt){
   var lbl=btn.textContent,ok=function(){btn.textContent="Tersalin ✓";setTimeout(function(){btn.textContent=lbl},1500)};
