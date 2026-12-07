@@ -1697,7 +1697,7 @@ function plRender(){
     return'<div class="pb" style="--c:var(--'+PK[q]+')"><span class="nm"><i></i>'+esc(q)+" <small>"+(+p.pct[q]||0)+"% · target "+g+"</small></span>"
      +'<span class="tr"><b style="width:'+pc+'%"></b></span>'
      +'<span class="st'+(d<0?" ov":!d?" ok":"")+'">'+n+" dari "+g+" · "+(d>0?"kurang "+d:d<0?"lebih "+(-d):"pas ✓")+"</span></div>";
-  }).join("")+(none?'<div class="empty">'+none+" konten bulan ini belum diberi pillar, jadi belum dihitung.</div>":"");
+  }).join("");
 }
 
 /* ---------- simpan & muat ---------- */
