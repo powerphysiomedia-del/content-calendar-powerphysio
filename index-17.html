@@ -1,0 +1,1806 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="facebook-domain-verification" content="xi5fs0q4jtplenroxoec0eluhwuj0a" />
+<title>PowerPhysio · Content Calendar</title>
+<link rel="icon" type="image/png" href="logo-simbol.png">
+<style>
+:root{--bg:#f7f7f5;--sf:#fff;--tx:#1d2428;--mu:#6d777d;--ln:#e3e5e3;--ac:#1e5aa8;--btn:#1e5aa8;--onac:#fff;
+--edu:#2563eb;--tps:#7c3aed;--ent:#d97706;--pro:#15803d;--tes:#0e7490;--bts:#65a30d;
+--eduB:#e8f0fe;--tpsB:#efe9fd;--entB:#fdf1dc;--proB:#e3f4e8;--tesB:#dff3f7;--btsB:#eef6dc;
+--late:#c62828;--lateB:#fde8e8;
+/* warna indikator progress */
+--p0:#8a949a;--p1:#8b5cf6;--p2:#0891b2;--p3:#db2777;--p4:#2563eb;--p5:#0d9488;--p6:#16a34a}
+@media (prefers-color-scheme:dark){:root{--bg:#14181a;--sf:#1c2124;--tx:#e8ecee;--mu:#8e999f;--ln:#2d3438;--ac:#6aa5ee;--btn:#1e5aa8;--onac:#0b1b19;
+--edu:#7aa7ff;--tps:#b69cff;--ent:#f5b450;--pro:#5fd08a;--tes:#4cc9e0;--bts:#a3e635;
+--eduB:#1d2a44;--tpsB:#2a2145;--entB:#3a2c12;--proB:#173523;--tesB:#12323a;--btsB:#28330f;
+--late:#ff8a8a;--lateB:#431d1d;
+--p0:#9aa5ab;--p1:#a78bfa;--p2:#22d3ee;--p3:#f472b6;--p4:#7aa7ff;--p5:#2dd4bf;--p6:#4ade80}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:16px}
+header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+h1{font-size:20px;margin:0;font-weight:650}
+.nav,.right{display:flex;gap:6px;align-items:center}
+.nav b{min-width:140px;text-align:center;font-size:16px;font-weight:600}
+button,select,input,textarea{font:inherit;color:var(--tx)}
+.btn{background:var(--sf);border:1px solid var(--ln);border-radius:6px;padding:6px 11px;cursor:pointer}
+.btn:hover{border-color:var(--ac)}
+.btn.pri{background:var(--btn);border-color:var(--btn);color:#fff}
+.btn.pri:hover{filter:brightness(1.1);border-color:var(--btn)}
+.btn.sm{padding:3px 11px;font-size:13px;border-radius:99px}
+.brand{display:flex;align-items:center;gap:10px}.brand .sym{height:34px;width:auto}.brand .typ{height:20px;width:auto}
+.brand span{font-size:14px;color:var(--mu);border-left:1px solid var(--ln);padding-left:10px}
+@media (prefers-color-scheme:dark){.brand .typ{filter:brightness(1.7)}}
+.btn:focus-visible,.chip:focus-visible,.row:focus-visible,.f:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+
+/* warna progress: kelas p0..p6 = urutan PROG */
+.p0{--pc:var(--p0)}.p1{--pc:var(--p1)}.p2{--pc:var(--p2)}.p3{--pc:var(--p3)}.p4{--pc:var(--p4)}.p5{--pc:var(--p5)}.p6{--pc:var(--p6)}
+.pd{flex:none;width:10px;height:10px;border-radius:50%;background:var(--pc,var(--mu));display:inline-grid;place-items:center;color:#fff;font-size:8px;font-weight:800;line-height:1}
+.pd.p6{width:14px;height:14px;font-size:10px}
+.pd.big{width:10px;height:10px;font-size:0}
+
+/* filter */
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center}
+#flt{display:contents}
+.f{border:1px solid var(--ln);background:var(--sf);border-radius:99px;padding:3px 11px;cursor:pointer;font-size:13px;display:flex;gap:6px;align-items:center}
+.f i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.f[aria-pressed=true]{border-color:var(--ac);font-weight:600}
+.f.tg[aria-pressed=true]{background:color-mix(in srgb,var(--ac) 12%,var(--sf))}
+.f.late{color:var(--late);border-color:var(--late);background:var(--lateB);font-weight:600}
+.sel{background:var(--sf);border:1px solid var(--ln);border-radius:99px;padding:3px 10px;font-size:13px;width:auto;cursor:pointer}
+.sel.on{border-color:var(--ac);font-weight:600}
+#q{width:230px;flex:0 1 230px;border-radius:99px;padding:3px 12px;-webkit-appearance:none;appearance:none}
+.sr{background:var(--sf);border:1px solid var(--ln);border-radius:8px;padding:10px;margin-bottom:12px}
+.sr h3{margin:0 0 8px;font-size:13px;font-weight:600;color:var(--mu)}
+.sl{max-height:320px;overflow-y:auto;overscroll-behavior:contain}
+.sl .row:last-child{margin-bottom:0}
+button.tag{background:transparent;font:inherit;font-size:11px;cursor:pointer}
+button.tag:hover{border-color:var(--ac);color:var(--tx)}
+mark{background:color-mix(in srgb,#facc15 40%,transparent);color:inherit;border-radius:2px;padding:0 1px}
+@media (max-width:640px){#q{width:100%;flex:1 1 100%}}
+
+/* legend progress */
+.leg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;align-items:center}
+.leg .lb{font-size:12px;color:var(--mu);margin-right:2px}
+.leg .f{font-size:12px;padding:2px 9px;gap:5px}
+.leg .f[aria-pressed=true]{border-color:var(--pc);background:color-mix(in srgb,var(--pc) 14%,var(--sf))}
+.leg .f b{font-weight:600;color:var(--mu);font-size:11px}
+
+/* kalender */
+.cal{background:var(--sf);border:1px solid var(--ln);border-radius:8px;overflow:hidden}
+.dow,.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.dow div{padding:8px;font-size:12px;color:var(--mu);border-bottom:1px solid var(--ln)}
+.day{min-height:104px;border-right:1px solid var(--ln);border-bottom:1px solid var(--ln);padding:5px;cursor:pointer;display:flex;flex-direction:column;gap:3px;min-width:0}
+.day:nth-child(7n){border-right:0}
+.day:hover{background:color-mix(in srgb,var(--ac) 5%,transparent)}
+.day.out{opacity:.45}
+.day.over{background:color-mix(in srgb,var(--ac) 14%,transparent);box-shadow:inset 0 0 0 2px var(--ac)}
+.day .n{font-size:12px;color:var(--mu);width:22px;height:22px;display:grid;place-items:center;border-radius:50%}
+.day.today .n{background:var(--ac);color:var(--onac);font-weight:600}
+.chip{display:flex;align-items:center;gap:4px;width:100%;min-width:0;font-size:11.5px;line-height:1.3;padding:2px 6px;border-radius:4px;border-left:3px solid var(--mu);cursor:pointer;overflow:hidden;color:var(--tx)}
+.chip .tt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip .tm{flex:none;font-weight:600;font-size:10.5px}
+.chip .lt{flex:none;color:var(--late);font-weight:700}
+.pl{flex:none;display:inline-block;font-size:9px;font-weight:700;line-height:1;padding:2px 3px;border-radius:3px;background:color-mix(in srgb,var(--tx) 12%,transparent);color:var(--tx)}
+/* warna per pillar (kelas memakai kode pendek, bukan nama pillar, karena nama bisa mengandung spasi) */
+.chip.k-edu{background:var(--eduB);border-color:var(--edu)}
+.chip.k-tps{background:var(--tpsB);border-color:var(--tps)}
+.chip.k-ent{background:var(--entB);border-color:var(--ent)}
+.chip.k-pro{background:var(--proB);border-color:var(--pro)}
+.chip.k-tes{background:var(--tesB);border-color:var(--tes)}
+.chip.k-bts{background:var(--btsB);border-color:var(--bts)}
+/* tab, caption, laporan harian */
+.tabs{display:flex;gap:6px}
+.tb[aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:#fff}
+.cc{display:flex;gap:8px;align-items:center;justify-content:space-between;font-size:12px;flex-wrap:wrap}
+.rform{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,210px) 120px auto;gap:8px;padding:10px;background:var(--sf);border:1px solid var(--ln);border-radius:8px;margin-bottom:10px}
+.rg{background:var(--sf);border:1px solid var(--ln);border-radius:8px;padding:10px;margin-bottom:10px}
+.rg h3{margin:0 0 6px;font-size:14px;display:flex;gap:8px;align-items:baseline}
+.rg h3 small{color:var(--mu);font-weight:400}
+.rr{display:flex;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--ln)}
+.rg h3+.rr{border-top:0}
+.rt{flex:1;min-width:0;overflow-wrap:anywhere}
+.rti{width:100%;background:transparent;border:1px solid transparent;border-radius:6px;padding:3px 6px}
+.rti:hover{border-color:var(--ln)}
+.rti:focus{background:var(--bg);border-color:var(--ac)}
+.rr select{width:auto;padding:3px 6px;font-size:13px}
+.rr .tag[data-oi]{cursor:pointer}
+.rr a.tag{text-decoration:none;color:var(--ac);border-color:var(--ac)}
+.rr a.tag:hover{background:color-mix(in srgb,var(--ac) 10%,transparent)}
+.rr .btn.sm[data-rp]{font-size:12px;padding:2px 9px}
+@media (max-width:640px){.rr{flex-wrap:wrap}.rt{flex:1 1 100%}}
+/* folder konten belum dijadwalkan */
+.uh{display:flex;align-items:center;gap:10px;margin-bottom:8px}.uh h2{margin:0}
+.fd{background:var(--sf);border:1px solid var(--ln);border-radius:8px;margin-bottom:8px;overflow:hidden}
+.fd.over{border-color:var(--ac);box-shadow:inset 0 0 0 2px var(--ac)}
+.fh{display:flex;align-items:center;gap:8px;padding:8px 10px;cursor:pointer;user-select:none}
+.fh:hover{background:color-mix(in srgb,var(--ac) 6%,transparent)}
+.fc{display:inline-block;transition:transform .15s;color:var(--mu);font-size:12px}
+.fd.open .fc{transform:rotate(90deg)}
+.fname{font-weight:600;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fh .fn{flex:1;min-width:0;font-weight:600}
+.fa{display:flex;gap:4px}.fa .btn{padding:1px 8px}
+.fb{padding:8px 10px 2px;border-top:1px solid var(--ln)}
+@media (max-width:640px){.rform{grid-template-columns:1fr}}
+.chip.x{background:var(--bg);border-color:var(--mu)}
+.chip.late{background:var(--lateB);border-color:var(--late)}
+@media (hover:hover){
+  /* hover per konten: cincin biru + sedikit lebih gelap, dan sorotan seluruh kotak tanggal dimatikan supaya yang menyala hanya konten yang akan diklik */
+  .chip:hover{box-shadow:0 0 0 2px var(--ac);background-image:linear-gradient(color-mix(in srgb,var(--tx) 9%,transparent),color-mix(in srgb,var(--tx) 9%,transparent))}
+  .day:has(.chip:hover){background:transparent}
+  .row:hover{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 7%,var(--sf))}
+}
+.chip.dragging,.row.dragging{opacity:.35}
+/* gambar yang ikut kursor saat drag: pill kecil, bukan kotak panjang */
+.dgi{position:fixed;top:-200px;left:-200px;display:flex;align-items:center;gap:6px;max-width:190px;padding:5px 11px;border-radius:99px;background:var(--sf);border:1px solid var(--ac);box-shadow:0 4px 12px rgba(0,0,0,.18);font-size:12px;color:var(--tx);white-space:nowrap;pointer-events:none}
+.dgi .tt{overflow:hidden;text-overflow:ellipsis}
+/* daftar konten per hari: tinggi pas 3 konten, sisanya bisa di-scroll */
+.cl{--ch:22px;display:flex;flex-direction:column;gap:3px;max-height:calc(var(--ch)*3 + 6px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;min-width:0}
+.cl .chip{min-height:var(--ch);flex:none}
+.more{font-size:14px;line-height:.6;height:8px;text-align:center;color:var(--mu);cursor:default}
+.more.late{color:var(--late);font-weight:600}
+
+/* belum dijadwalkan (sekaligus zona drop untuk membatalkan jadwal) */
+.un{margin:18px -12px 0;padding:10px 12px;border:2px dashed transparent;border-radius:10px;transition:border-color .15s,background .15s}
+body.dg-s .un{border-color:var(--ln)}
+.un.over{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 8%,transparent)}
+.un.over h2::after{content:" · lepas di sini untuk membatalkan jadwal";font-weight:400;color:var(--mu)}
+.un h2{font-size:14px;margin:0 0 8px;font-weight:600}
+.row{display:flex;gap:10px;align-items:center;background:var(--sf);border:1px solid var(--ln);border-radius:6px;padding:8px 10px;margin-bottom:6px;cursor:pointer}
+.row small{color:var(--mu)}
+.tag{font-size:11px;border:1px solid var(--ln);border-radius:99px;padding:1px 8px;color:var(--mu);white-space:nowrap}
+.tag.pt{display:inline-flex;align-items:center;gap:5px;color:var(--tx);border-color:var(--pc)}
+.tag.warn{color:var(--late);border-color:var(--late)}
+
+/* form */
+dialog{border:1px solid var(--ln);border-radius:10px;background:var(--sf);color:var(--tx);padding:0;width:min(580px,94vw);max-height:92vh;overflow:auto}
+dialog::backdrop{background:rgba(0,0,0,.4)}
+form{padding:16px;display:grid;gap:10px}
+form h3{margin:0;font-size:16px}
+label,.lbl{display:grid;gap:3px;font-size:12px;color:var(--mu)}
+input,select,textarea{background:var(--bg);border:1px solid var(--ln);border-radius:6px;padding:6px 8px;width:100%}
+#prog{border-left:5px solid var(--pc,var(--ln))}
+textarea{resize:vertical;min-height:52px}
+#lf{grid-template-columns:1fr}
+#frm{grid-template-columns:repeat(6,minmax(0,1fr))}
+#frm>*{grid-column:1/-1}
+#frm>label{grid-column:span 3}
+#frm>label.t{grid-column:span 2}
+#frm>label.w{grid-column:1/-1}
+.pls{display:flex;gap:6px;flex-wrap:wrap}
+.lks{display:flex;gap:14px;flex-wrap:wrap;font-size:12px}
+.lks a{color:var(--ac)}
+#posts{display:grid;gap:10px}
+.post{border:1px solid var(--ln);border-radius:8px;padding:10px;display:grid;gap:8px}
+.post h4{margin:0;font-size:13px;display:flex;align-items:center;gap:6px}
+.mg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.calc{display:flex;flex-wrap:wrap;gap:6px;font-size:12px}
+.calc span{background:var(--bg);border:1px solid var(--ln);border-radius:6px;padding:3px 8px}
+.act{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+.empty{color:var(--mu);font-size:13px}
+.err{color:#dc2626;font-size:13px;min-height:18px}
+.err:empty{min-height:0}
+body.view .day{cursor:default}
+body.view .day:hover{background:transparent}
+#frm.ro :disabled{opacity:1;color:var(--tx);-webkit-text-fill-color:var(--tx);cursor:default}
+#frm.ro select:disabled{appearance:none;-webkit-appearance:none}
+.post a{color:var(--ac);font-size:12px}
+@media (max-width:640px){
+  .dow div{padding:6px 2px;text-align:center;font-size:11px}
+  .day{min-height:92px;padding:2px;gap:2px}
+  .day .n{width:20px;height:20px;font-size:11px}
+  .cl{max-height:none;overflow:visible;gap:2px}
+  .cl .chip{min-height:0}
+  .chip{position:relative;font-size:9px;line-height:1.2;padding:3px 3px 6px 3px;gap:0;align-items:flex-start;border-left-width:2px;border-radius:3px;overflow:hidden}
+  .chip .tt{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;line-clamp:5;white-space:normal;overflow:hidden;overflow-wrap:break-word;word-break:normal;text-overflow:clip}
+  .chip .tm,.chip .pl,.chip .lt{display:none}
+  .chip .pd{position:absolute;bottom:2px;right:2px;width:6px;height:6px;font-size:0}
+  .chip .pd.p6{width:6px;height:6px;font-size:0}
+  .more{display:none}
+  .nav b{min-width:110px}
+  #frm{grid-template-columns:1fr}
+  #frm>label,#frm>label.t,#frm>label.w{grid-column:1/-1}
+  .mg{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* timeline syuting */
+.tl-day{margin-bottom:14px}
+.tl-dh{display:flex;align-items:baseline;gap:8px;margin:0 0 6px;font-size:14px;font-weight:650}
+.tl-dh small{color:var(--mu);font-weight:400}
+.tl-dh .btn{margin-left:auto;font-weight:400}
+.tl-day.today .tl-dh .d{background:var(--ac);color:var(--onac);border-radius:99px;padding:1px 10px}
+.tl-card{display:flex;gap:12px;align-items:flex-start;background:var(--sf);border:1px solid var(--ln);border-left:4px solid var(--mu);border-radius:8px;padding:9px 12px;margin-bottom:6px;cursor:pointer}
+.tl-card:hover{border-color:var(--ac)}
+.tl-card:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+.tl-card.k-edu{border-left-color:var(--edu)}.tl-card.k-tps{border-left-color:var(--tps)}.tl-card.k-ent{border-left-color:var(--ent)}
+.tl-card.k-pro{border-left-color:var(--pro)}.tl-card.k-tes{border-left-color:var(--tes)}.tl-card.k-bts{border-left-color:var(--bts)}
+.tl-tm{flex:none;width:52px;font-weight:650;font-variant-numeric:tabular-nums}
+.tl-tm.none{color:var(--mu);font-weight:400}
+.tl-cb{flex:1;min-width:0}
+.tl-ct{font-weight:600;overflow-wrap:anywhere}
+.tl-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px;align-items:center}
+.tl-tal{display:inline-flex;align-items:center;gap:5px;background:color-mix(in srgb,var(--ac) 12%,var(--sf));border:1px solid color-mix(in srgb,var(--ac) 40%,var(--ln));border-radius:99px;padding:1px 10px 1px 3px;font-size:12.5px}
+.tl-av{width:20px;height:20px;border-radius:50%;background:var(--btn);color:#fff;display:grid;place-items:center;font-size:10.5px;font-weight:700}
+.tl-tal.cf{border-color:var(--late);background:var(--lateB);color:var(--late)}
+.tl-seg{display:flex}.tl-seg .btn{border-radius:0}.tl-seg .btn:first-child{border-radius:6px 0 0 6px}.tl-seg .btn:last-child{border-radius:0 6px 6px 0}
+.tl-seg .btn[aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:#fff}
+#tlttl{min-width:170px;text-align:center;font-size:16px;font-weight:600}
+.tl-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tl-chips{display:flex;flex-wrap:wrap;gap:6px}
+.tl-chips button{background:var(--bg);border:1px solid var(--ln);border-radius:99px;padding:2px 10px;font-size:12px;cursor:pointer}
+.tl-chips button:hover{border-color:var(--ac)}
+#tlfm{grid-template-columns:1fr}
+.tl-lk{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tl-lk a{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;text-decoration:none;color:var(--ac);border:1px solid color-mix(in srgb,var(--ac) 45%,var(--ln));border-radius:6px;padding:3px 10px;background:var(--sf)}
+.tl-lk a:hover{background:color-mix(in srgb,var(--ac) 10%,var(--sf))}
+.tl-lk .no{font-size:12px;color:var(--mu)}
+.tl-meta .wa{margin-left:auto}
+.tl-dt{flex:none;width:64px;text-align:center;line-height:1.15}
+.tl-dt b{display:block;font-size:20px}.tl-dt small{display:block;color:var(--mu);font-size:11px}
+.tl-th{display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:16px;font-weight:650}
+.tl-th .tl-av{width:30px;height:30px;font-size:13px}
+.tl-th small{color:var(--mu);font-weight:400;font-size:13px}
+.tl-card{padding:12px 14px}
+.tl-th .sp{flex:1}
+.tl-th .btn{font-weight:400}
+
+/* timeline editing */
+.ed-st{width:auto;padding:2px 6px;font-size:12.5px;border-radius:99px;border:1px solid var(--ln);background:var(--bg);cursor:pointer}
+.ed-st.s0{border-color:var(--p0)}.ed-st.s1{border-color:var(--p4)}.ed-st.s2{border-color:var(--p6)}
+.tl-card.ed-done{opacity:.62}
+.tl-card.ed-late{border-color:var(--late);border-left-color:var(--late)}
+.ed-dot{flex:none;width:12px;height:12px;border-radius:50%;margin-top:5px;background:var(--pc,var(--mu))}
+#edfm{grid-template-columns:1fr}
+#edhint{font-size:12px;color:var(--mu)}#edhint:empty{display:none}
+#edttl{min-width:170px;text-align:center;font-size:16px;font-weight:600}
+
+/* tampilan khusus talent (?talent=Nama): hanya jadwal si talent, tanpa menu kerja */
+body.tv header,body.tv #vCal,body.tv #vRep,body.tv #vTl,body.tv #vEd{display:none!important}
+/* tampilan khusus Timeline Syuting (?timeline=1): hanya timeline, tanpa kalender, laporan, editing, dan menu kerja */
+body.to .tabs,body.to #nav,body.to .right,body.to #vCal,body.to #vRep,body.to #vEd,body.to #vTl .un{display:none!important}
+.tv-h{margin:6px 0 14px}.tv-h h1{font-size:22px;margin:0 0 2px;font-weight:700}.tv-h p{margin:0;color:var(--mu)}
+.tv-s{margin:18px 0 8px;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--mu);display:flex;gap:8px;align-items:center}
+.tv-s .b{background:var(--btn);color:#fff;border-radius:99px;padding:1px 10px;text-transform:none;letter-spacing:0;font-size:12px}
+.tv-c .tl-ct{font-size:17px}
+.tv-w{color:var(--mu);font-size:13px;margin-top:4px}
+.tl-ct{font-size:15px}
+.tl-ud{display:flex;align-items:center;gap:8px;width:100%;text-align:left;font-weight:600}
+.tl-ud[aria-expanded=true] .fc{transform:rotate(90deg)}
+@media (max-width:640px){.tl-two{grid-template-columns:1fr}#tlttl,#edttl{min-width:0;flex:1}.tl-tm{width:46px}}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand"><img class="sym" alt="" src="logo-simbol.png"><img class="typ" alt="PowerPhysio" src="logo-type.png"><span>Content Calendar</span></div>
+  <div class="tabs"><button class="btn tb" id="tcal" aria-pressed="true">Kalender</button><button class="btn tb" id="trep" aria-pressed="false" style="display:none">Laporan Harian</button><button class="btn tb" id="ttlt" aria-pressed="false">Timeline Syuting</button><button class="btn tb" id="tedt" aria-pressed="false">Timeline Editing</button></div>
+  <div class="nav" id="nav">
+    <button class="btn" id="prev" aria-label="Bulan sebelumnya">‹</button>
+    <b id="ttl"></b>
+    <button class="btn" id="next" aria-label="Bulan berikutnya">›</button>
+    <button class="btn" id="tod">Hari ini</button>
+  </div>
+  <div class="right">
+    <span id="st" class="tag" style="display:none"></span>
+    <button class="btn" id="exp" title="Unduh semua konten sebagai file CSV (backup)">Export CSV</button>
+    <button class="btn" id="gall" style="display:none" title="Kirim semua konten yang punya tanggal ke Google Calendar">Sinkron Calendar</button>
+    <button class="btn pri" id="in" style="display:none">Masuk</button>
+    <button class="btn" id="out" style="display:none">Keluar</button>
+    <button class="btn pri" id="add">+ Konten</button>
+  </div>
+</header>
+<div id="vCal"><div class="bar">
+  <input type="search" id="q" class="sel" placeholder="Cari konten… (tekan /)" aria-label="Cari konten" autocomplete="off">
+  <span id="flt"></span>
+  <select id="fprog" class="sel" aria-label="Filter progress"></select>
+  <select id="fplat" class="sel" aria-label="Filter sosmed"></select>
+  <button class="f late" id="lateBtn" style="display:none" title="Konten yang tanggalnya sudah lewat tapi belum Posted"></button>
+  <button class="btn sm" id="rst" style="display:none">Reset filter</button>
+</div>
+<div class="leg" id="leg" aria-label="Keterangan indikator progress"></div>
+<div class="sr" id="sr" style="display:none"></div>
+<div class="cal"><div class="dow" id="dow"></div><div class="grid" id="grid"></div></div>
+<section class="un"><div class="uh"><h2>Belum dijadwalkan</h2><span class="tag" id="uc"></span><button class="btn sm" id="nf" style="display:none" title="Buat folder baru">+ Folder</button></div><div id="un"></div></section>
+</div>
+<div id="vTalent" style="display:none"><div class="tv-h"><div class="brand" style="margin-bottom:10px"><img class="sym" alt="" src="logo-simbol.png"><img class="typ" alt="PowerPhysio" src="logo-type.png"></div><h1 id="tvh"></h1><p id="tvp"></p></div><div id="tvl"></div></div>
+<div id="vTl" style="display:none">
+  <div class="bar">
+    <button class="btn" id="tlprev" aria-label="Sebelumnya">‹</button>
+    <b id="tlttl"></b>
+    <button class="btn" id="tlnext" aria-label="Berikutnya">›</button>
+    <button class="btn" id="tltod">Hari ini</button>
+    <div class="tl-seg"><button class="btn" id="tlmw" aria-pressed="true">Minggu</button><button class="btn" id="tlmm" aria-pressed="false">Bulan</button></div>
+    <div class="tl-seg"><button class="btn" id="tlgd" aria-pressed="true" title="Kelompokkan per tanggal">Per hari</button><button class="btn" id="tlgt" aria-pressed="false" title="Kelompokkan per talent">Per talent</button></div>
+    <select id="tlftal" class="sel" aria-label="Filter talent"></select>
+    <button class="btn" id="tllk" style="margin-left:auto;display:none" title="Salin link Timeline Syuting yang hanya menampilkan timeline (tanpa kalender), untuk dibagikan ke talent">Salin link timeline</button>
+    <button class="btn pri" id="tladd" style="display:none">+ Jadwal syuting</button>
+  </div>
+  <div id="tlerr" class="err"></div>
+  <p class="empty" id="tlsum" style="margin:4px 0 10px;text-align:left;border:0;background:none;padding:0"></p>
+  <div id="tllist"></div>
+  <section class="un" style="margin-top:18px"><button type="button" class="btn tl-ud" id="tlutg" aria-expanded="false"><span class="fc">▸</span> Belum ada jadwal syuting <span class="tag" id="tluc"></span></button>
+  <div id="tlupn" style="display:none;margin-top:8px"><input type="search" id="tluq" class="sel" placeholder="Cari konten…" aria-label="Cari konten belum dijadwalkan" autocomplete="off" style="width:100%;border-radius:8px"><div id="tlun" style="max-height:260px;overflow-y:auto;overscroll-behavior:contain;margin-top:8px"></div></div></section>
+</div>
+<div id="vEd" style="display:none">
+  <div class="bar">
+    <button class="btn" id="edprev" aria-label="Sebelumnya">‹</button>
+    <b id="edttl"></b>
+    <button class="btn" id="ednext" aria-label="Berikutnya">›</button>
+    <button class="btn" id="edtod">Hari ini</button>
+    <div class="tl-seg"><button class="btn" id="edmw" aria-pressed="true">Minggu</button><button class="btn" id="edmm" aria-pressed="false">Bulan</button></div>
+    <div class="tl-seg"><button class="btn" id="edgd" aria-pressed="true" title="Kelompokkan per tanggal mulai editing">Per hari</button><button class="btn" id="edge" aria-pressed="false" title="Kelompokkan per editor">Per editor</button></div>
+    <select id="edfed" class="sel" aria-label="Filter editor"></select>
+    <select id="edfst" class="sel" aria-label="Filter status"></select>
+    <button class="btn pri" id="edadd" style="margin-left:auto;display:none">+ Jadwal editing</button>
+  </div>
+  <div id="ederr" class="err"></div>
+  <p class="empty" id="edsum" style="margin:4px 0 10px;text-align:left;border:0;background:none;padding:0"></p>
+  <div id="edlist"></div>
+  <section class="un" style="margin-top:18px"><button type="button" class="btn tl-ud" id="edutg" aria-expanded="false"><span class="fc">▸</span> Belum ada jadwal editing <span class="tag" id="educ"></span></button>
+  <div id="edupn" style="display:none;margin-top:8px"><input type="search" id="eduq" class="sel" placeholder="Cari konten…" aria-label="Cari konten belum dijadwalkan editing" autocomplete="off" style="width:100%;border-radius:8px"><div id="edun" style="max-height:260px;overflow-y:auto;overscroll-behavior:contain;margin-top:8px"></div></div></section>
+</div>
+<div id="vRep" style="display:none">
+  <div class="bar">
+    <button class="btn" id="rprev" aria-label="Hari sebelumnya">‹</button>
+    <input type="date" id="rdate" class="sel" aria-label="Tanggal laporan">
+    <button class="btn" id="rnext" aria-label="Hari berikutnya">›</button>
+    <button class="btn" id="rtod">Hari ini</button>
+    <select id="rper" class="sel" aria-label="Filter orang"></select>
+    <button class="btn" id="rcopy" style="margin-left:auto" title="Salin laporan hari ini sebagai teks untuk WhatsApp">Salin untuk WhatsApp</button>
+  </div>
+  <form class="rform" id="rf" autocomplete="off">
+    <input id="rtask" placeholder="Apa yang dikerjakan? (mis. Edit reels tips lutut)" required aria-label="Task">
+    <input id="rcon" list="rconList" placeholder="Cari konten… (kosong = task umum)" aria-label="Konten terkait (ketik untuk mencari)" autocomplete="off"><datalist id="rconList"></datalist>
+    <select id="rsts" aria-label="Status"></select>
+    <button class="btn pri">+ Tambah</button>
+    <input id="rprf" type="text" inputmode="url" placeholder="Link (opsional): bukti upload atau link kerja, mis. Google Sheets / Drive" aria-label="Link" style="grid-column:1/-1">
+  </form>
+  <div class="leg" id="rhint"></div>
+  <div id="rerr" class="err"></div>
+  <p class="empty" id="rsum" style="margin:4px 0 10px"></p>
+  <div id="rlist"></div>
+</div>
+</div>
+
+<dialog id="tldlg"><form id="tlfm" method="dialog">
+  <h3 id="tldh">Jadwal syuting</h3>
+  <label>Konten<input id="tlcon" list="tlconList" placeholder="Ketik untuk mencari konten…" autocomplete="off"></label>
+  <datalist id="tlconList"></datalist>
+  <div class="tl-two">
+    <label>Tanggal syuting<input type="date" id="tldate"></label>
+    <label>Jam syuting<input type="text" id="tltime" inputmode="numeric" maxlength="5" placeholder="14:30" autocomplete="off"></label>
+  </div>
+  <label>Talent<input id="tltal" list="tltalList" placeholder="Pisahkan dengan koma, mis. dr. Rina, Budi" autocomplete="off"></label>
+  <datalist id="tltalList"></datalist>
+  <div class="tl-chips" id="tltalQ"></div>
+  <div id="tlferr" class="err"></div>
+  <div class="act">
+    <button type="button" class="btn" id="tldel">Hapus</button>
+    <span><button type="button" class="btn" id="tlcls">Batal</button> <button class="btn pri" id="tlsv">Simpan</button></span>
+  </div>
+</form></dialog>
+<dialog id="eddlg"><form id="edfm" method="dialog">
+  <h3 id="eddh">Jadwal editing</h3>
+  <label>Konten<input id="edcon" list="edconList" placeholder="Ketik untuk mencari konten…" autocomplete="off"></label>
+  <datalist id="edconList"></datalist>
+  <div id="edhint"></div>
+  <div class="tl-two">
+    <label>Tanggal mulai editing<input type="date" id="eddate"></label>
+    <label>Deadline editing (opsional)<input type="date" id="eddue"></label>
+  </div>
+  <div class="tl-two">
+    <label>Editor<input id="ededitor" list="ededitorList" placeholder="Pisahkan dengan koma" autocomplete="off"></label>
+    <label>Status<select id="edstatus"></select></label>
+  </div>
+  <datalist id="ededitorList"></datalist>
+  <div class="tl-chips" id="ededitorQ"></div>
+  <div id="edferr" class="err"></div>
+  <div class="act">
+    <button type="button" class="btn" id="eddel">Hapus</button>
+    <span><button type="button" class="btn" id="edcls">Batal</button> <button class="btn pri" id="edsv">Simpan</button></span>
+  </div>
+</form></dialog>
+<dialog id="lg"><form id="lf">
+  <h3>Masuk</h3>
+  <p class="empty" style="margin:0">Masuk untuk menambah atau mengubah konten.</p>
+  <label>Email<input type="email" id="em" required autocomplete="username"></label>
+  <label>Password<input type="password" id="pw" required autocomplete="current-password"></label>
+  <div id="err" class="err"></div>
+  <div class="act"><button type="button" class="btn" id="lcls">Batal</button> <button class="btn pri">Masuk</button></div>
+</form></dialog>
+
+<dialog id="dlg"><form id="frm" method="dialog">
+  <h3 id="dh">Konten</h3>
+  <label class="w">Judul konten<input id="title" placeholder="Boleh dikosongkan"></label>
+  <label>Tanggal<input type="date" id="date"></label>
+  <label>Jam posting<input type="text" id="time" inputmode="numeric" maxlength="5" placeholder="14:30" autocomplete="off"></label>
+  <label class="t">Progress<select id="prog"></select></label>
+  <label class="t">Format<select id="fmt"></select></label>
+  <label class="t">Pillar<select id="pil"></select></label>
+  <label class="w">Folder (untuk konten yang belum dijadwalkan)<select id="fold"></select></label>
+  <label>PIC Brief<input id="picd" list="picList" autocomplete="off" placeholder="Nama"></label>
+  <label>PIC Produksi<input id="picv" list="picList" autocomplete="off" placeholder="Nama"></label>
+  <div><span class="lbl">Sosmed</span><div class="pls" id="pls"></div></div>
+  <label class="w">Brief<input id="brief" placeholder="https://docs.google.com/..."></label>
+  <label class="w">File konten<input id="gdrive" placeholder="https://drive.google.com/..."></label>
+  <label class="w">Link referensi<textarea id="refs" rows="2" placeholder="Satu link per baris (inspirasi, kompetitor, dll.)"></textarea></label>
+  <div class="lks" id="rlks" style="display:none"></div>
+  <div class="lks" id="lks" style="display:none">
+    <a id="bopen" target="_blank" rel="noopener" style="display:none">Buka brief ↗</a>
+    <a id="gopen" target="_blank" rel="noopener" style="display:none">Buka file konten ↗</a>
+  </div>
+  <label class="w">Caption<textarea id="capt" rows="5" placeholder="Tulis caption di sini…"></textarea></label>
+  <div class="cc"><span id="ccnt"></span><button type="button" class="btn sm" id="ccopy">Salin caption</button></div>
+  <div id="posts"></div>
+  <label class="w">Notes / review<textarea id="notes"></textarea></label>
+  <div id="ferr" class="err"></div>
+  <div class="act">
+    <span><button type="button" class="btn" id="shr">Salin link</button> <button type="button" class="btn" id="del">Hapus</button> <button type="button" class="btn" id="dup">Duplikat</button></span>
+    <span><button type="button" class="btn" id="cls">Batal</button> <button class="btn pri" id="sv">Simpan</button></span>
+  </div>
+</form></dialog>
+<datalist id="picList"></datalist>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script>
+/* Struktur database lengkap ada di file schema.sql (jalankan sekali di Supabase SQL Editor).
+   Timeline Syuting: schema-timeline.sql. Timeline Editing: schema-editing.sql. */
+var PROG=["Brief Idea","Desain/Editing","Review","CEK!","ON!!","ACC","Posted"],FMT=["Reels/Video","Single Post","Carousel","Story"],PIL=["Edukasi","Tips and Exercise","Entertain","Promotion","Testimoni","BTS"],PLAT=["Instagram","TikTok","Threads"];
+// Kode pendek per pillar: dipakai untuk nama kelas CSS dan variabel warna
+var PK={"Edukasi":"edu","Tips and Exercise":"tps","Entertain":"ent","Promotion":"pro","Testimoni":"tes","BTS":"bts"};
+// Nama pillar lama -> nama baru (supaya data lama tetap terbaca)
+var PILOLD={"Hiburan":"Entertain","Promosi":"Promotion"};
+var AB={Instagram:"IG",TikTok:"TT",Threads:"TH"};
+var MK=["reach","imp","like","com","shr","sav"],ML={reach:"Reach",imp:"Impression",like:"Like",com:"Comment",shr:"Share",sav:"Save"};
+var KEY="cc-local-v1",RKEY="cc-rep-v1",reps=[],rDate="",view="cal",REP_ST=["Selesai","Lanjut","Kendala"];
+var NODATE="9999-12-31";   // penanda "belum dijadwalkan" di database (kolom tanggal tidak perlu boleh kosong)
+var $=function(i){return document.getElementById(i)};
+var cfg=window.APP_CONFIG||{},sb=null,items=[],editing=null,mode="",canEdit=true,loaded=false,D=null,today="",who="";
+var n0=new Date(),cur=new Date(n0.getFullYear(),n0.getMonth(),1);   // selalu buka bulan berjalan
+var flt={},fProg="",fPlat="",fq="",fw=[];
+var wantDb=!!(cfg.SUPABASE_URL&&cfg.SUPABASE_ANON_KEY);
+if(wantDb&&window.supabase)sb=supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY);
+canEdit=!sb;   // ada database: mulai dari mode lihat sampai login
+var MON=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+$("dow").innerHTML=["Sen","Sel","Rab","Kam","Jum","Sab","Min"].map(function(d){return"<div>"+d+"</div>"}).join("");
+
+/* ---------- helper ---------- */
+function iso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function opts(el,a,blank){el.innerHTML=(blank?'<option value=""></option>':"")+a.map(function(x){return"<option>"+x+"</option>"}).join("")}
+function byId(id){return items.find(function(x){return String(x.id)===String(id)})}
+function byTime(a,c){var x=a.time||"99:99",y=c.time||"99:99";return x<y?-1:x>y?1:0}
+function isLate(it){return !!it.date&&it.date<today&&it.prog!=="Posted"}
+function setSt(txt,warn,tip){var s=$("st");s.textContent=txt||"";s.title=tip||"";s.style.display=txt?"":"none";s.classList.toggle("warn",!!warn)}
+// Indikator progress: titik berwarna per tahap, Posted = lingkaran hijau dengan centang
+function pi(prog){var i=PROG.indexOf(prog);return i<0?0:i}
+function dot(prog,big){var i=pi(prog);return'<span class="pd p'+i+(big?" big":"")+'" aria-hidden="true">'+(i===6&&!big?"✓":"")+"</span>"}
+// Rapikan satu baris data (lokal maupun Supabase). Data lama yang masih 1 sosmed otomatis jadi posts[0].
+function norm(x){
+  x.date=x.date&&x.date!==NODATE?x.date:"";x.time=String(x.time||"").slice(0,5);x.m=x.m||{};
+  x.pillar=PILOLD[x.pillar]||x.pillar||"";   // Hiburan -> Entertain, Promosi -> Promotion
+  x.pic_design=x.pic_design||"";x.pic_video=x.pic_video||"";x.caption=x.caption||"";x.folder_id=x.folder_id==null?"":String(x.folder_id);x.ref_links=x.ref_links||"";
+  var ps=Array.isArray(x.posts)?x.posts.filter(function(p){return p&&p.platform}):[];
+  if(!ps.length&&x.platform)ps=[{platform:x.platform,link:x.link||"",m:x.m}];
+  x.posts=ps.map(function(p){return{platform:p.platform,link:p.link||"",m:p.m||{}}});
+  return x;
+}
+opts($("prog"),PROG);opts($("fmt"),FMT,1);opts($("pil"),PIL,1);
+$("fprog").innerHTML='<option value="">Semua progress</option><option value="late">⚠ Telat</option>'+PROG.map(function(x){return"<option>"+x+"</option>"}).join("");
+$("fplat").innerHTML='<option value="">Semua sosmed</option>'+PLAT.map(function(x){return"<option>"+x+"</option>"}).join("");
+
+/* ---------- filter ---------- */
+function renderFlt(){$("flt").innerHTML=PIL.map(function(p){return'<button class="f" aria-pressed="'+!flt[p]+'" data-p="'+esc(p)+'"><i style="background:var(--'+PK[p]+')"></i>'+esc(p)+"</button>"}).join("")}
+$("flt").onclick=function(e){var x=e.target.closest("[data-p]");if(!x)return;flt[x.dataset.p]=!flt[x.dataset.p];renderFlt();render()};
+$("fprog").onchange=function(){fProg=this.value;render()};
+$("fplat").onchange=function(){fPlat=this.value;render()};
+
+/* ---------- pencarian kata kunci ---------- */
+// Semua kata harus cocok (AND), huruf besar/kecil diabaikan. Link brief, file konten, dan postingan tidak ikut dicari.
+function sf(it){
+  var f=folders.find(function(x){return x.id===it.folder_id});
+  return [["Judul",it.title],["Caption",it.caption],["Notes",it.notes],["Referensi",it.ref_links],
+    ["PIC",(it.pic_design||"")+" "+(it.pic_video||"")],["Pillar",it.pillar],["Format",it.format],["Progress",it.prog],
+    ["Sosmed",it.posts.map(function(p){return p.platform}).join(" ")],
+    ["Tanggal",it.date?it.date+" "+longDate(it.date):""],["Folder",!it.date&&f?f.name:""]];
+}
+function hit(t,w){return String(t||"").toLowerCase().indexOf(w)>-1}
+function matchQ(it){var s=sf(it);return fw.every(function(w){return s.some(function(f){return hit(f[1],w)})})}
+function hl(s){   // sorot kata yang cocok
+  s=String(s);if(!fw.length)return esc(s);
+  var re=new RegExp("("+fw.map(function(w){return w.replace(/[\\^$.*+?()[\]{}|]/g,"\\$&")}).join("|")+")","gi");
+  return s.split(re).map(function(p,i){return i%2?"<mark>"+esc(p)+"</mark>":esc(p)}).join("");
+}
+function srRow(x){
+  var m=sf(x).filter(function(f){return f[0]!=="Judul"&&fw.some(function(w){return hit(f[1],w)})}).map(function(f){return f[0]}),
+  meta=[x.pillar,x.posts.map(function(p){return p.platform}).join(", "),m.length&&"Cocok di: "+m.join(", ")].filter(Boolean).map(esc).join(" · ");
+  return'<div class="row" tabindex="0" data-id="'+esc(x.id)+'"><span style="flex:1;min-width:0">'+hl(x.title||"(Tanpa judul)")+"<br><small>"+meta+"</small></span>"
+   +(x.date?'<button type="button" class="tag" data-j="'+x.date+'" title="Lihat di kalender">'+longDate(x.date)+"</button>":'<span class="tag">Belum dijadwalkan</span>')
+   +(isLate(x)?'<span class="tag warn">Telat</span>':"")
+   +'<span class="tag pt p'+pi(x.prog)+'">'+dot(x.prog)+esc(x.prog)+"</span></div>";
+}
+function renderSr(){
+  var b=$("sr");
+  if(!fw.length){b.style.display="none";b.innerHTML="";return}
+  var l=items.filter(vis).sort(function(a,c){var x=a.date||"",y=c.date||"";return !x&&y?1:x&&!y?-1:x<y?1:x>y?-1:0});   // terbaru dulu, belum dijadwalkan di akhir
+  b.style.display="";
+  b.innerHTML="<h3>"+(l.length?l.length+" hasil untuk “"+esc(fq)+"”":"Tidak ada konten yang cocok dengan “"+esc(fq)+"”")+"</h3>"
+    +(l.length?'<div class="sl">'+l.slice(0,50).map(srRow).join("")+"</div>"+(l.length>50?'<div class="empty">+'+(l.length-50)+" lagi. Persempit kata kunci.</div>":""):"");
+}
+$("q").oninput=function(){fq=this.value.trim();fw=fq?fq.toLowerCase().split(/\s+/):[];render()};
+$("q").addEventListener("keydown",function(e){if(e.key==="Escape"&&this.value){this.value="";this.oninput()}});
+$("sr").onclick=function(e){
+  var j=e.target.closest("[data-j]");
+  if(j){var p=j.dataset.j.split("-");cur=new Date(+p[0],+p[1]-1,1);render();document.querySelector(".cal").scrollIntoView({behavior:"smooth",block:"start"});return}
+  var r=e.target.closest("[data-id]");if(r)openItem(r.dataset.id);
+};
+$("sr").onkeydown=function(e){if(e.key!=="Enter")return;var r=e.target.closest("[data-id]");if(r&&e.target===r)openItem(r.dataset.id)};
+document.addEventListener("keydown",function(e){   // "/" untuk langsung mengetik pencarian
+  if(e.key!=="/"||view!=="cal"||/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)||document.querySelector("dialog[open]"))return;
+  e.preventDefault();$("q").focus();
+});
+$("rst").onclick=function(){flt={};fProg=fPlat="";fq="";fw=[];$("q").value="";$("fprog").value=$("fplat").value="";renderFlt();render()};
+$("lateBtn").onclick=function(){
+  var l=items.filter(isLate).sort(function(a,c){return a.date<c.date?-1:1});if(!l.length)return;
+  fProg="late";$("fprog").value="late";var p=l[0].date.split("-");cur=new Date(+p[0],+p[1]-1,1);render();
+};
+function vis(it){
+  if(fw.length&&!matchQ(it))return false;
+  if(it.pillar&&flt[it.pillar])return false;
+  if(fPlat&&!it.posts.some(function(p){return p.platform===fPlat}))return false;
+  if(fProg==="late")return isLate(it);
+  if(fProg&&it.prog!==fProg)return false;
+  return true;
+}
+// Legend progress (klik untuk memfilter, klik lagi untuk batal)
+function renderLeg(){
+  var cnt={};items.forEach(function(x){cnt[x.prog]=(cnt[x.prog]||0)+1});
+  $("leg").innerHTML='<span class="lb">Progress:</span>'+PROG.map(function(p,i){
+    return'<button class="f p'+i+'" aria-pressed="'+(fProg===p)+'" data-g="'+esc(p)+'" title="Klik untuk menampilkan hanya '+esc(p)+'">'+dot(p)+esc(p)+" <b>"+(cnt[p]||0)+"</b></button>";
+  }).join("");
+}
+$("leg").onclick=function(e){
+  var x=e.target.closest("[data-g]");if(!x)return;
+  fProg=fProg===x.dataset.g?"":x.dataset.g;$("fprog").value=fProg;render();
+};
+
+/* ---------- kalender ---------- */
+function refN(it){return String(it.ref_links||"").split(/\r?\n/).filter(function(s){return/^https?:\/\//.test(s.trim())}).length}
+function chip(it){
+  var late=isLate(it),
+  tip=[it.title||"(Tanpa judul)",it.prog+(late?" (TELAT)":""),it.pic_design&&"Desain: "+it.pic_design,it.pic_video&&"Video: "+it.pic_video,refN(it)&&refN(it)+" link referensi"].filter(Boolean).join(" · ");
+  return'<div class="chip '+(PK[it.pillar]?"k-"+PK[it.pillar]:"x")+(late?" late":"")+'" role="button" tabindex="0"'+(canEdit?' draggable="true"':"")+' data-id="'+esc(it.id)+'" title="'+esc(tip)+'" aria-label="'+esc(tip)+'">'
+   +dot(it.prog)
+   +(late?'<span class="lt">⚠</span>':"")
+   +(it.time?'<span class="tm">'+esc(it.time)+"</span>":"")
+   +it.posts.map(function(p){return'<span class="pl">'+esc(AB[p.platform]||String(p.platform).slice(0,2).toUpperCase())+"</span>"}).join("")
+   +'<span class="tt">'+(it.gdrive?"📁 ":"")+(refN(it)?"🔗 ":"")+esc(it.title||"(Tanpa judul)")+"</span></div>";
+}
+function row(x){
+  var meta=[x.posts.map(function(p){return p.platform}).join(", "),x.pic_design&&"Desain: "+x.pic_design,x.pic_video&&"Video: "+x.pic_video,x.notes].filter(Boolean).map(esc).join(" · ");
+  return'<div class="row"'+(canEdit?' draggable="true"':"")+' data-id="'+esc(x.id)+'"><span style="flex:1;min-width:0">'+esc(x.title||"(Tanpa judul)")+"<br><small>"+meta+'</small></span><span class="tag pt p'+pi(x.prog)+'">'+dot(x.prog)+esc(x.prog)+"</span></div>";
+}
+function picList(){
+  var s={};items.forEach(function(x){[x.pic_design,x.pic_video].forEach(function(n){if(n)s[n]=1})});
+  $("picList").innerHTML=Object.keys(s).sort().map(function(n){return'<option value="'+esc(n)+'">'}).join("");
+}
+function render(){
+  today=iso(new Date());
+  $("ttl").textContent=MON[cur.getMonth()]+" "+cur.getFullYear();
+  var first=new Date(cur.getFullYear(),cur.getMonth(),1),off=(first.getDay()+6)%7,start=new Date(first);start.setDate(1-off);
+  var h="";
+  for(var i=0;i<42;i++){
+    var d=new Date(start);d.setDate(start.getDate()+i);var k=iso(d);
+    if(i==35&&d.getMonth()!=cur.getMonth())break;
+    var its=items.filter(function(x){return x.date===k&&vis(x)}).sort(byTime),hid=its.slice(3);
+    h+='<div class="day'+(d.getMonth()!=cur.getMonth()?" out":"")+(k===today?" today":"")+'" data-d="'+k+'"><span class="n">'+d.getDate()+"</span>"+(its.length?'<div class="cl">'+its.map(function(x){return chip(x)}).join("")+"</div>":"")+(hid.length?'<span class="more'+(hid.some(isLate)?" late":"")+'" title="+'+hid.length+' lagi (scroll)" aria-label="+'+hid.length+' konten lagi, scroll untuk melihat">⌄</span>':"")+"</div>";
+  }
+  $("grid").innerHTML=h;
+  var un=items.filter(function(x){return !x.date&&vis(x)});
+  $("uc").textContent=items.filter(function(x){return !x.date}).length+" konten";   // total semua konten belum dijadwalkan (tidak terpengaruh filter)
+  var msg=!loaded?"Memuat…":!items.length?(canEdit?"Belum ada konten. Klik + Konten untuk mulai.":"Belum ada konten."):items.some(function(x){return !x.date})?"Tidak ada yang cocok dengan filter.":"Semua konten sudah punya tanggal.";
+  renderUn(un,msg);
+  var nl=items.filter(isLate).length,lb=$("lateBtn");
+  lb.style.display=nl?"":"none";lb.textContent="⚠ "+nl+" telat";
+  $("rst").style.display=(fProg||fPlat||fw.length||Object.keys(flt).some(function(p){return flt[p]}))?"":"none";
+  $("fprog").classList.toggle("on",!!fProg);$("fplat").classList.toggle("on",!!fPlat);$("q").classList.toggle("on",!!fw.length);renderSr();
+  renderLeg();
+  picList();
+}
+$("grid").onclick=function(e){
+  var c=e.target.closest(".chip");if(c){openItem(c.dataset.id);return}
+  var d=e.target.closest(".day");if(d)openItem(null,d.dataset.d);
+};
+$("grid").onkeydown=function(e){
+  if(e.key!=="Enter"&&e.key!==" ")return;
+  var c=e.target.closest(".chip");if(c){e.preventDefault();openItem(c.dataset.id)}
+};
+$("un").onclick=function(e){
+  var b;if(e.target.closest(".fn"))return;
+  if(b=e.target.closest("[data-fe]")){renId=b.dataset.fe;render();focusRen();return}
+  if(b=e.target.closest("[data-fx]")){delFolder(b.dataset.fx);return}
+  if(b=e.target.closest("[data-ft]")){toggleFolder(b.dataset.ft);return}
+  var r=e.target.closest("[data-id]");if(r)openItem(r.dataset.id);
+};
+$("prev").onclick=function(){cur.setMonth(cur.getMonth()-1);render()};
+$("next").onclick=function(){cur.setMonth(cur.getMonth()+1);render()};
+$("tod").onclick=function(){var n=new Date();cur=new Date(n.getFullYear(),n.getMonth(),1);render()};
+$("add").onclick=function(){openItem(null,"")};   // tanggal kosong: konten baru masuk ke "Belum dijadwalkan"
+
+/* ---------- drag & drop: ke tanggal lain, dari "Belum dijadwalkan" ke kalender, atau dari kalender ke "Belum dijadwalkan" (batal jadwal) ---------- */
+var dragId=null,overEl=null;
+function clearOver(){if(overEl){overEl.classList.remove("over");overEl=null}}
+function endDrag(){
+  clearOver();dragId=null;document.body.classList.remove("dg-s");
+  [].forEach.call(document.querySelectorAll(".dragging"),function(x){x.classList.remove("dragging")});
+}
+function startDrag(e){
+  if(!canEdit)return;var c=e.target.closest&&e.target.closest(".chip,.row");if(!c)return;
+  dragId=c.dataset.id;var it=byId(dragId);
+  e.dataTransfer.effectAllowed="move";
+  try{e.dataTransfer.setData("text/plain",dragId)}catch(x){}
+  // Gambar drag: pill kecil (titik progress + judul), bukan kotak lebar
+  if(it&&e.dataTransfer.setDragImage){
+    var g=document.createElement("div");g.className="dgi";
+    g.innerHTML=dot(it.prog)+'<span class="tt">'+esc(it.title||"(Tanpa judul)")+"</span>";
+    document.body.appendChild(g);e.dataTransfer.setDragImage(g,14,14);
+    setTimeout(function(){g.remove()},0);
+  }
+  if(it&&it.date)document.body.classList.add("dg-s");   // tampilkan zona "Belum dijadwalkan" sebagai target drop
+  setTimeout(function(){c.classList.add("dragging")},0);
+}
+[$("grid"),$("un")].forEach(function(el){el.addEventListener("dragstart",startDrag);el.addEventListener("dragend",endDrag)});
+$("grid").addEventListener("dragover",function(e){
+  if(!dragId)return;var d=e.target.closest(".day");if(!d)return;
+  e.preventDefault();e.dataTransfer.dropEffect="move";
+  if(d!==overEl){clearOver();overEl=d;d.classList.add("over")}
+});
+$("grid").addEventListener("dragleave",function(e){if(!e.relatedTarget||!$("grid").contains(e.relatedTarget))clearOver()});
+$("grid").addEventListener("drop",function(e){
+  if(!dragId)return;e.preventDefault();
+  var d=e.target.closest(".day"),id=dragId;endDrag();
+  if(d)moveDate(id,d.dataset.d);
+});
+// Zona drop "Belum dijadwalkan": hanya menerima konten yang sudah punya tanggal
+var unEl=document.querySelector(".un");
+function schedDrag(){var it=dragId&&byId(dragId);return it&&it.date?it:null}
+unEl.addEventListener("dragover",function(e){
+  if(!schedDrag())return;
+  e.preventDefault();e.dataTransfer.dropEffect="move";
+  if(overEl!==unEl){clearOver();overEl=unEl;unEl.classList.add("over")}
+});
+unEl.addEventListener("dragleave",function(e){if(!e.relatedTarget||!unEl.contains(e.relatedTarget))clearOver()});
+unEl.addEventListener("drop",function(e){
+  if(!schedDrag())return;
+  e.preventDefault();var id=dragId;endDrag();moveDate(id,"");
+});
+async function moveDate(id,date){
+  if(!canEdit)return;var it=byId(id);if(!it||it.date===date)return;
+  it.date=date;render();
+  if(!sb){saveLocal();return}
+  var r=await sb.from("items").update({date:date||NODATE}).eq("id",it.id);
+  if(r.error)alert("Gagal memindahkan: "+r.error.message);
+  else await gsync({id:it.id});   // ikut pindahkan/hapus event di Google Calendar
+  load();
+}
+
+/* ---------- form konten ---------- */
+var F={title:"title",date:"date",prog:"prog",fmt:"format",pil:"pillar",time:"time",picd:"pic_design",picv:"pic_video",brief:"brief",gdrive:"gdrive",notes:"notes",capt:"caption",fold:"folder_id",refs:"ref_links"};
+function blank(date){return{id:null,date:date||"",time:"",prog:"Brief Idea",format:"",pillar:"",title:"",brief:"",gdrive:"",notes:"",pic_design:"",pic_video:"",caption:"",folder_id:"",ref_links:"",posts:[{platform:"Instagram",link:"",m:{}}]}}
+// Mode lihat: semua kolom dikunci, tombol Simpan/Hapus/Duplikat disembunyikan
+function setRO(ro){
+  $("frm").classList.toggle("ro",ro);
+  [].forEach.call($("frm").querySelectorAll("input,select,textarea,.tg"),function(el){el.disabled=ro});
+  $("sv").style.display=ro?"none":"";$("cls").textContent=ro?"Tutup":"Batal";
+}
+function openItem(id,date){
+  if(!canEdit&&!id)return;   // mode lihat: boleh buka detail, tidak boleh membuat konten baru
+  var it=id?byId(id):blank(date);if(!it)return;
+  editing=id?it.id:null;
+  $("dh").textContent=!canEdit?"Detail konten":id?"Edit konten":"Konten baru";
+  $("del").style.display=$("dup").style.display=(canEdit&&id)?"":"none";
+  $("shr").style.display=id?"":"none";   // tombol Salin link hanya untuk konten yang sudah tersimpan
+  fill(it);setRO(!canEdit);$("dlg").showModal();
+}
+function pcl(){$("prog").className="p"+pi($("prog").value)}   // warna garis kiri dropdown Progress
+function fill(it){foldOpts();
+  for(var k in F)$(k).value=it[F[k]]||"";
+  pcl();
+  D={sel:{},pm:{}};
+  PLAT.forEach(function(p){D.pm[p]={link:"",m:{}}});
+  (it.posts||[]).forEach(function(p){
+    if(!D.pm[p.platform])return;
+    var m={};MK.forEach(function(k){m[k]=p.m&&p.m[k]?String(p.m[k]):""});
+    D.sel[p.platform]=true;D.pm[p.platform]={link:p.link||"",m:m};
+  });
+  $("ferr").textContent="";
+  renderPls();renderPosts();gl();cc();rl();
+}
+function renderPls(){
+  $("pls").innerHTML=PLAT.filter(function(p){return canEdit||D.sel[p]}).map(function(p){return'<button type="button" class="f tg" aria-pressed="'+!!D.sel[p]+'" data-pl="'+p+'"><span class="pl">'+AB[p]+"</span>"+p+"</button>"}).join("");
+}
+$("pls").onclick=function(e){var x=e.target.closest("[data-pl]");if(!x)return;D.sel[x.dataset.pl]=!D.sel[x.dataset.pl];$("ferr").textContent="";renderPls();renderPosts();cc()};
+// ER utama = engagement ÷ reach
+function calcHtml(m){
+  var r=+m.reach||0,e=(+m.like||0)+(+m.com||0)+(+m.shr||0)+(+m.sav||0);
+  return"<span>Engagement: "+e.toLocaleString("id-ID")+'</span><span title="Engagement ÷ Reach">ER: '+(r?(e/r*100).toFixed(2).replace(".",",")+"%":"–")+"</span>";
+}
+// Satu blok per sosmed yang dipilih. Kolom performa hanya muncul kalau Progress = Posted.
+function renderPosts(){
+  var posted=$("prog").value==="Posted",s=PLAT.filter(function(p){return D.sel[p]});
+  $("posts").innerHTML=s.map(function(p){
+    var d=D.pm[p];
+    return'<div class="post" data-pl="'+p+'"><h4><span class="pl">'+AB[p]+"</span>"+p+"</h4>"
+      +'<label>Link postingan<input data-k="link" value="'+esc(d.link)+'" placeholder="https://..."></label>'
+      +(!canEdit&&/^https?:\/\//.test(d.link)?'<a href="'+esc(d.link)+'" target="_blank" rel="noopener">Buka postingan ↗</a>':"")
+      +(posted?'<div class="mg">'+MK.map(function(k){return"<label>"+ML[k]+'<input type="number" min="0" data-m="'+k+'" value="'+esc(d.m[k])+'"></label>'}).join("")+'</div><div class="calc">'+calcHtml(d.m)+"</div>":"")
+      +"</div>";
+  }).join("")+(canEdit&&s.length&&!posted?'<div class="empty">Kolom performa muncul setelah Progress diubah ke Posted.</div>':"");
+}
+$("posts").addEventListener("input",function(e){
+  var t=e.target,box=t.closest(".post");if(!box)return;
+  var d=D.pm[box.dataset.pl];
+  if(t.dataset.k)d[t.dataset.k]=t.value;
+  else if(t.dataset.m){d.m[t.dataset.m]=t.value;var c=box.querySelector(".calc");if(c)c.innerHTML=calcHtml(d.m)}
+});
+$("prog").onchange=function(){pcl();renderPosts()};
+function gl(){
+  var any=false;
+  [["brief","bopen"],["gdrive","gopen"]].forEach(function(p){
+    var v=$(p[0]).value.trim(),a=$(p[1]),ok=/^https?:\/\//.test(v);
+    if(ok){a.href=v;any=true}a.style.display=ok?"":"none";
+  });
+  $("lks").style.display=any?"flex":"none";
+}
+$("brief").oninput=$("gdrive").oninput=gl;
+$("time").oninput=function(){var d=this.value.replace(/\D/g,"").slice(0,4);this.value=d.length>2?d.slice(0,2)+":"+d.slice(2):d};
+$("time").onblur=function(){var d=this.value.replace(/\D/g,"");if(d.length==3)d="0"+d;if(d.length>0&&d.length<=2)d=("0"+d).slice(-2)+"00";if(d.length!=4){this.value="";return}var h=+d.slice(0,2),m=+d.slice(2);this.value=(h>23||m>59)?"":d.slice(0,2)+":"+d.slice(2)};
+$("cls").onclick=function(){$("dlg").close()};
+// Duplikat: salin konten yang sedang dibuka sebagai konten baru (progress balik ke Brief Idea; file, link postingan, performa, dan notes dikosongkan)
+$("dup").onclick=function(){
+  var s=!canEdit||editing==null?null:byId(editing);if(!s)return;
+  var c={date:s.date,time:s.time,title:s.title&&s.title!=="(Tanpa judul)"?s.title+" (salinan)":"",prog:"Brief Idea",format:s.format,pillar:s.pillar,pic_design:s.pic_design,pic_video:s.pic_video,brief:s.brief,caption:s.caption,folder_id:s.folder_id,ref_links:s.ref_links,gdrive:"",notes:"",
+    posts:s.posts.map(function(p){return{platform:p.platform,link:"",m:{}}})};
+  editing=null;$("dh").textContent="Konten baru (salinan)";$("del").style.display=$("dup").style.display=$("shr").style.display="none";fill(c);
+};
+
+/* ---------- share link konten ---------- */
+// Format link: https://domain-kamu/index.html?konten=ID  (ID = id konten di database)
+var shareId=new URLSearchParams(location.search).get("konten")||"";
+function shareUrl(id){return location.origin+location.pathname+"?konten="+encodeURIComponent(id)}
+$("shr").onclick=function(){
+  if(editing==null)return;
+  var b=this,u=shareUrl(editing);
+  var ok=function(){b.textContent="Link tersalin ✓";setTimeout(function(){b.textContent="Salin link"},1500)};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(ok,function(){prompt("Salin link ini:",u)});
+  else prompt("Salin link ini:",u);
+};
+// Dipanggil setelah data selesai dimuat: buka konten dari link (sekali saja)
+function openShared(){
+  if(!shareId||!loaded)return;
+  var id=shareId;shareId="";
+  var it=byId(id);
+  if(!it){alert("Konten tidak ditemukan. Mungkin sudah dihapus.");history.replaceState(null,"",location.pathname);return}
+  if(it.date){var p=it.date.split("-");cur=new Date(+p[0],+p[1]-1,1);render()}
+  openItem(it.id);
+}
+// Setelah dialog ditutup, bersihkan ?konten= dari address bar
+$("dlg").addEventListener("close",function(){if(location.search.indexOf("konten=")>-1)history.replaceState(null,"",location.pathname)});
+
+/* ---------- sinkron otomatis ke Google Calendar (Edge Function gcal-sync) ---------- */
+// Kalau sinkron gagal, data di Supabase tetap tersimpan; hanya muncul label peringatan di pojok kanan atas.
+var gErr="";
+async function gsync(body){
+  if(!sb)return null;
+  try{
+    var r=await sb.functions.invoke("gcal-sync",{body:body});
+    if(r.error){
+      var m=r.error.message;
+      try{var j=await r.error.context.json();if(j&&j.error)m=j.error}catch(x){}
+      throw new Error(m);
+    }
+    gErr="";stIdle();return r.data;
+  }catch(e){gErr=(e&&e.message)||"Gagal menyinkronkan";stIdle();return null}
+}
+// Tombol "Sinkron Calendar": kirim semua konten yang punya tanggal (dipakai pertama kali, atau untuk memperbaiki)
+$("gall").onclick=async function(){
+  var b=this;b.disabled=true;b.textContent="Menyinkronkan…";
+  var d=await gsync({action:"all"});
+  b.disabled=false;b.textContent="Sinkron Calendar";
+  if(d)alert("Selesai. Dibuat: "+d.created+", diperbarui: "+d.updated+", dihapus: "+d.removed+".");
+  load();
+};
+
+/* ---------- penyimpanan ---------- */
+function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify(items))}catch(e){}}
+function loadLocal(){try{items=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!Array.isArray(items))items=[];items=items.map(norm);loaded=true;render();if(TV)tvRender();openShared()}
+async function load(){
+  var r=await sb.from("items").select("*").order("date",{ascending:true});
+  if(r.error){setSt("Gagal memuat data",1);return}
+  stIdle();items=r.data.map(norm);loaded=true;render();if(view==="rep")repRender();if(view==="tl")tlRender();if(view==="ed")edRender();if(TV)tvRender();openShared();
+}
+var OPT=["gdrive","pic_design","pic_video","posts","caption","folder_id","ref_links"];   // kolom yang boleh belum ada di database
+async function persist(it,isNew){
+  var first=it.posts[0]||{};
+  var p={date:it.date||NODATE,format:it.format||"",pillar:it.pillar||"",platform:first.platform||"Instagram",title:it.title,brief:it.brief||"",gdrive:it.gdrive||"",link:first.link||"",prog:it.prog||"Brief Idea",notes:it.notes||"",time:it.time||"",m:first.m||{},pic_design:it.pic_design||"",pic_video:it.pic_video||"",caption:it.caption||"",folder_id:it.folder_id||"",ref_links:it.ref_links||"",posts:it.posts||[]};
+  var w=function(){return isNew?sb.from("items").insert(p).select("id"):sb.from("items").update(p).eq("id",it.id)};
+  var r=await w(),miss=[];
+  while(r.error){
+    var c=OPT.find(function(k){return k in p&&new RegExp("\\b"+k+"\\b","i").test(r.error.message)});
+    if(!c)break;
+    miss.push(c);delete p[c];r=await w();
+  }
+  if(r.error)alert("Gagal menyimpan: "+r.error.message);
+  else{
+    if(miss.length)alert("Tersimpan, tapi kolom "+miss.join(", ")+" belum ada di database, jadi data itu belum ikut tersimpan. Jalankan file schema.sql di Supabase, lalu simpan ulang.");
+    await gsync({id:isNew?(r.data&&r.data[0]&&r.data[0].id):it.id});   // buat/ubah/hapus event di Google Calendar
+  }
+  load();
+}
+$("del").onclick=async function(){
+  if(!canEdit||editing==null||!confirm("Hapus konten ini?"))return;
+  if(sb){
+    var ev=(byId(editing)||{}).gcal_event_id;   // simpan ID event sebelum barisnya hilang
+    var r=await sb.from("items").delete().eq("id",editing).select("id");
+    if(r.error)alert("Gagal menghapus: "+r.error.message);
+    // Supabase tidak memberi error kalau izin hapus (RLS) belum ada, barisnya saja tidak terhapus
+    else if(!r.data||!r.data.length)alert("Konten tidak terhapus karena database belum mengizinkan hapus. Jalankan file schema.sql di Supabase, lalu coba lagi.");
+    else if(ev)await gsync({action:"delete",event_id:ev});
+    load();
+  }
+  else{items=items.filter(function(x){return String(x.id)!==String(editing)});saveLocal();render()}
+  $("dlg").close();
+};
+$("frm").onsubmit=function(e){
+  e.preventDefault();
+  if(!canEdit)return;
+  var posts=PLAT.filter(function(p){return D.sel[p]}).map(function(p){
+    var m={};MK.forEach(function(k){m[k]=parseFloat(D.pm[p].m[k])||0});
+    return{platform:p,link:D.pm[p].link.trim(),m:m};
+  });
+  if(!posts.length){$("ferr").textContent="Pilih minimal satu sosmed.";return}
+  $("time").onblur();
+  var isNew=editing==null,it=isNew?{id:String(Date.now())}:byId(editing);
+  for(var k in F)it[F[k]]=$(k).value.trim();
+  if(!it.title)it.title="(Tanpa judul)";
+  it.posts=posts;it.platform=posts[0].platform;it.link=posts[0].link;it.m=posts[0].m;   // salinan untuk kolom lama
+  if(sb)persist(it,isNew);else{if(isNew)items.push(it);saveLocal();render()}
+  $("dlg").close();
+};
+
+/* ---------- export CSV (satu baris per konten per sosmed) ---------- */
+function csvCell(v){v=v==null?"":String(v);return /[",\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+function exportCsv(){
+  var rows=[["Tanggal","Jam","Judul","Progress","Format","Pillar","PIC Brief","PIC Produksi","Brief","File konten","Sosmed","Link postingan","Reach","Impression","Like","Comment","Share","Save","Engagement","ER (%)","Notes","Caption","Link referensi"]];
+  items.slice().sort(function(a,c){var x=a.date||"9999",y=c.date||"9999";return x<y?-1:x>y?1:0}).forEach(function(it){
+    (it.posts.length?it.posts:[{platform:"",link:"",m:{}}]).forEach(function(p){
+      var m=p.m||{},e=(+m.like||0)+(+m.com||0)+(+m.shr||0)+(+m.sav||0),r=+m.reach||0;
+      rows.push([it.date,it.time,it.title,it.prog,it.format,it.pillar,it.pic_design,it.pic_video,it.brief,it.gdrive,p.platform,p.link,m.reach||"",m.imp||"",m.like||"",m.com||"",m.shr||"",m.sav||"",e||"",r?(e/r*100).toFixed(2):"",it.notes,it.caption,String(it.ref_links||"").split(/\r?\n/).filter(Boolean).join(" | ")]);
+    });
+  });
+  var csv="\uFEFF"+rows.map(function(r){return r.map(csvCell).join(",")}).join("\r\n");
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+  a.download="powerphysio-content-"+iso(new Date())+".csv";
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href)},1000);
+}
+$("exp").onclick=exportCsv;
+
+/* ---------- caption ---------- */
+var CAP={Instagram:2200,TikTok:4000,Threads:500};
+function cc(){
+  var n=$("capt").value.length,s=PLAT.filter(function(p){return D&&D.sel[p]});
+  $("ccnt").innerHTML=n.toLocaleString("id-ID")+" karakter"+s.map(function(p){
+    return' · <span'+(n>CAP[p]?' style="color:var(--late);font-weight:600"':"")+">"+AB[p]+" "+n+"/"+CAP[p]+"</span>";
+  }).join("");
+}
+$("capt").oninput=cc;
+$("ccopy").onclick=function(){
+  var b=this;
+  navigator.clipboard.writeText($("capt").value).then(function(){b.textContent="Tersalin ✓";setTimeout(function(){b.textContent="Salin caption"},1500)});
+};
+
+/* ---------- laporan harian ---------- */
+var conMap={},conLbl={};
+var RSC={Selesai:"var(--p6)",Lanjut:"var(--p4)",Kendala:"var(--late)"};
+opts($("rsts"),REP_ST);
+function me(){return who?who.split("@")[0]:"Saya"}
+function longDate(k){var p=k.split("-");return +p[2]+" "+MON[+p[1]-1]+" "+p[0]}
+function setView(v){
+  view=v;var r=v==="rep",t=v==="tl",e=v==="ed",c=v==="cal";
+  $("vCal").style.display=c?"":"none";$("vRep").style.display=r?"":"none";$("vTl").style.display=t?"":"none";$("vEd").style.display=e?"":"none";$("nav").style.display=c?"":"none";
+  $("tcal").setAttribute("aria-pressed",c);$("trep").setAttribute("aria-pressed",r);$("ttlt").setAttribute("aria-pressed",t);$("tedt").setAttribute("aria-pressed",e);
+  $("add").style.display=canEdit&&c?"":"none";
+  if(r){if(!rDate)rDate=iso(new Date());repRender()}
+  if(t)tlRender();
+  if(e)edRender();
+}
+$("tcal").onclick=function(){setView("cal")};
+$("trep").onclick=function(){setView("rep")};
+$("ttlt").onclick=function(){setView("tl")};
+$("tedt").onclick=function(){setView("ed")};
+function saveRep(){try{localStorage.setItem(RKEY,JSON.stringify(reps))}catch(e){}}
+async function loadReps(){
+  if(sb){
+    var r=await sb.from("reports").select("*").order("created_at",{ascending:true});
+    if(r.error){reps=[];$("rerr").textContent="Gagal memuat laporan: "+r.error.message+" (sudah menjalankan schema.sql?)"}
+    else{reps=r.data;$("rerr").textContent=""}
+  }else{try{reps=JSON.parse(localStorage.getItem(RKEY))}catch(e){}if(!Array.isArray(reps))reps=[]}
+  if(view==="rep")repRender();
+}
+function repList(){var p=$("rper").value;return reps.filter(function(r){return r.date===rDate&&(!p||r.person===p)})}
+function rrow(r){
+  var it=r.content_id&&byId(r.content_id),mine=r.person===me();
+  return'<div class="rr" data-r="'+esc(r.id)+'"><span class="pd" style="--pc:'+(RSC[r.status]||"var(--mu)")+'" aria-hidden="true"></span>'
+   +'<span class="rt">'+(mine?'<input class="rti" data-rt value="'+esc(r.task)+'" maxlength="300" aria-label="Task" title="Klik untuk mengubah task">':esc(r.task))+(it?' <span class="tag" data-oi="'+esc(it.id)+'" title="Buka konten">'+esc(it.title)+"</span>":"")+"</span>"
+   +(r.proof&&/^https?:\/\//i.test(r.proof)?'<a class="tag" href="'+esc(r.proof)+'" target="_blank" rel="noopener" title="Buka link">🔗 Link</a>':"")
+   +'<select data-rs aria-label="Status"'+(mine?"":" disabled")+">"+REP_ST.map(function(s){return"<option"+(s===r.status?" selected":"")+">"+s+"</option>"}).join("")+"</select>"
+   +(mine?'<button class="btn sm" data-rp aria-label="Link" title="'+(r.proof?"Ubah link":"Tambah link")+'">'+(r.proof?"✎":"+ Link")+"</button>":"")
+   +(mine?'<button class="btn sm" data-rd aria-label="Hapus task">×</button>':"")+"</div>";
+}
+function repRender(){
+  if(!rDate)rDate=iso(new Date());
+  $("rdate").value=rDate;
+  var ps={};reps.forEach(function(r){ps[r.person]=1});ps[me()]=1;
+  var pv=$("rper").value;
+  $("rper").innerHTML='<option value="">Semua orang</option>'+Object.keys(ps).sort().map(function(n){return'<option value="'+esc(n)+'">'+esc(n)+"</option>"}).join("");
+  $("rper").value=pv;$("rper").classList.toggle("on",!!pv);
+  conMap={};conLbl={};
+  $("rconList").innerHTML=items.filter(function(x){return x.prog!=="Posted"||x.date===rDate}).sort(function(a,c){return(c.date||"")<(a.date||"")?-1:1}).map(function(x){
+    var l=(x.date?x.date.slice(5)+" · ":"")+x.title;while(conMap[l])l+=" ";   // judul kembar dibuat unik dengan spasi
+    conMap[l]=x.id;conLbl[x.id]=l;return'<option value="'+esc(l)+'">';
+  }).join("");
+  var td=items.filter(function(x){return x.date===rDate});
+  $("rhint").innerHTML=td.length?'<span class="lb">Konten terjadwal hari ini:</span>'+td.map(function(x){return'<button type="button" class="f" data-q="'+esc(x.id)+'">+ '+esc(x.title)+"</button>"}).join(""):"";
+  var l=repList(),g={},h=0,dn=0,kd=0;
+  l.forEach(function(r){(g[r.person]=g[r.person]||[]).push(r);if(r.status==="Selesai")dn++;if(r.status==="Kendala")kd++});
+  $("rsum").textContent=l.length?l.length+" task · "+dn+" selesai"+(kd?" · "+kd+" kendala":""):"Belum ada laporan untuk "+longDate(rDate)+". Tulis task pertama di atas.";
+  $("rlist").innerHTML=Object.keys(g).sort().map(function(p){
+    var x=g[p];
+    return'<div class="rg"><h3>'+esc(p)+" <small>"+x.length+" task</small></h3>"+x.map(rrow).join("")+"</div>";
+  }).join("");
+}
+function repGo(n){var d=new Date(rDate+"T00:00:00");d.setDate(d.getDate()+n);rDate=iso(d);repRender()}
+$("rprev").onclick=function(){repGo(-1)};
+$("rnext").onclick=function(){repGo(1)};
+$("rtod").onclick=function(){rDate=iso(new Date());repRender()};
+$("rdate").onchange=function(){if(this.value){rDate=this.value;repRender()}};
+$("rper").onchange=repRender;
+$("rhint").onclick=function(e){
+  var x=e.target.closest("[data-q]");if(!x)return;var it=byId(x.dataset.q);if(!it)return;
+  $("rtask").value="Kerjakan: "+it.title;$("rcon").value=conLbl[it.id]||it.title;$("rtask").focus();
+};
+$("rf").onsubmit=async function(e){
+  e.preventDefault();var t=$("rtask").value.trim();if(!t)return;
+  var cq=$("rcon").value,cid=cq?conMap[cq]||conMap[cq.trim()]||"":"";
+  if(cq.trim()&&!cid){$("rerr").textContent="Konten tidak ditemukan. Pilih dari daftar yang muncul saat mengetik, atau kosongkan untuk task umum.";$("rcon").focus();return}
+  var pf=repProof($("rprf").value);
+  if(pf===null){$("rerr").textContent="Link tidak valid. Tempel link lengkap, mis. https://docs.google.com/...";$("rprf").focus();return}
+  $("rerr").textContent="";
+  var r={date:rDate,person:me(),task:t,content_id:cid,status:$("rsts").value};if(pf)r.proof=pf;
+  if(sb){
+    var x=await sb.from("reports").insert(r);
+    if(x.error&&r.proof&&/proof/i.test(x.error.message)){   // kolom proof belum ada di database: simpan task tanpa link
+      var r2=Object.assign({},r);delete r2.proof;x=await sb.from("reports").insert(r2);
+      if(!x.error)alert("Task tersimpan, tapi link belum ikut tersimpan karena kolom proof belum ada di database. Jalankan di Supabase SQL Editor:\nalter table reports add column if not exists proof text default '';\nlalu isi link lewat tombol + Link.");
+    }
+    if(x.error){alert("Gagal menyimpan: "+x.error.message);return}
+    await loadReps();
+  }else{r.id=String(Date.now());reps.push(r);saveRep();repRender()}
+  $("rtask").value="";$("rprf").value="";$("rcon").value="";$("rtask").focus();
+};
+async function repUpd(id,patch){
+  var r=reps.find(function(x){return String(x.id)===String(id)});if(!r)return;
+  Object.assign(r,patch);
+  if(sb){var x=await sb.from("reports").update(patch).eq("id",id);if(x.error)alert("Gagal mengubah: "+x.error.message+(/proof/i.test(x.error.message)?"\nKolom proof belum ada di database. Jalankan di Supabase SQL Editor:\nalter table reports add column if not exists proof text default '';":""));await loadReps()}
+  else{saveRep();repRender()}
+}
+async function repDel(id){
+  if(sb){var x=await sb.from("reports").delete().eq("id",id);if(x.error)alert("Gagal menghapus: "+x.error.message);await loadReps()}
+  else{reps=reps.filter(function(x){return String(x.id)!==String(id)});saveRep();repRender()}
+}
+$("rlist").onclick=function(e){
+  var o=e.target.closest("[data-oi]");if(o){openItem(o.dataset.oi);return}
+  var d=e.target.closest("[data-rd]");
+  if(d&&confirm("Hapus task ini?"))repDel(d.closest("[data-r]").dataset.r);
+};
+$("rlist").onchange=function(e){
+  var s=e.target.closest("[data-rs]");if(s){repUpd(s.closest("[data-r]").dataset.r,{status:s.value});return}
+  var t=e.target.closest("[data-rt]");if(!t)return;
+  var id=t.closest("[data-r]").dataset.r,r=reps.find(function(x){return String(x.id)===String(id)}),v=t.value.trim();
+  if(!r)return;if(!v){t.value=r.task;return}   // task tidak boleh kosong
+  if(v!==r.task)repUpd(id,{task:v});
+};
+$("rlist").onkeydown=function(e){if(e.key==="Enter"&&e.target.closest("[data-rt]")){e.preventDefault();e.target.blur()}};
+// Link per task: Google Sheets / Drive dll. Kosong = tanpa link. null = tidak valid.
+function repProof(v){
+  v=String(v||"").trim();if(!v)return"";
+  if(!/^https?:\/\//i.test(v))v="https://"+v;
+  try{var u=new URL(v);if(u.hostname.indexOf(".")<0)return null}catch(e){return null}
+  return v;
+}
+// Tambah / ubah / hapus link pada task yang sudah ada (hanya task milik sendiri)
+$("rlist").addEventListener("click",function(e){
+  var b=e.target.closest("[data-rp]");if(!b)return;
+  var id=b.closest("[data-r]").dataset.r,r=reps.find(function(x){return String(x.id)===String(id)});if(!r)return;
+  var v=prompt("Link (bukti upload, Google Sheets / Drive, dll.).\nKosongkan untuk menghapus link.",r.proof||"");
+  if(v===null)return;
+  var p=repProof(v);if(p===null){alert("Link tidak valid. Tempel link lengkap, mis. https://docs.google.com/...");return}
+  repUpd(id,{proof:p});
+});
+// Salin laporan sebagai teks WhatsApp
+$("rcopy").onclick=function(){
+  var b=this,l=repList(),g={};
+  l.forEach(function(r){(g[r.person]=g[r.person]||[]).push(r)});
+  var t="*Laporan Harian · "+longDate(rDate)+"*";
+  Object.keys(g).sort().forEach(function(p){
+    t+="\n\n*"+p+"*";
+    g[p].forEach(function(r){var it=r.content_id&&byId(r.content_id);t+="\n• "+r.task+(it?" ["+it.title+"]":"")+" – "+r.status+(r.proof?"\n   Link: "+r.proof:"")});
+  });
+  if(!l.length)t+="\n\n(belum ada task)";
+  navigator.clipboard.writeText(t).then(function(){b.textContent="Tersalin ✓";setTimeout(function(){b.textContent="Salin untuk WhatsApp"},1500)});
+};
+
+/* ---------- folder untuk konten yang belum dijadwalkan ---------- */
+var folders=[],col={},renId=null,fErr="";
+try{col=JSON.parse(localStorage.getItem("cc-fcol-v1"))||{}}catch(e){col={}}
+function saveFold(){try{localStorage.setItem("cc-fold-v1",JSON.stringify(folders))}catch(e){}}
+function foldOf(x){return folders.some(function(f){return f.id===x.folder_id})?x.folder_id:""}
+function foldOpts(){$("fold").innerHTML='<option value="">Tanpa folder</option>'+folders.map(function(f){return'<option value="'+esc(f.id)+'">'+esc(f.name)+"</option>"}).join("")}
+function toggleFolder(id){col[id]=!col[id];try{localStorage.setItem("cc-fcol-v1",JSON.stringify(col))}catch(e){}render()}
+function focusRen(){var i=document.querySelector(".fn");if(i){i.focus();i.select()}}
+function fhead(id,name,n,late,edit,open){
+  return'<div class="fd'+(open?" open":"")+'" data-f="'+esc(id)+'"><div class="fh" data-ft="'+esc(id)+'" role="button" tabindex="0" aria-expanded="'+open+'"><span class="fc">▸</span><span>📁</span>'
+   +(renId!=null&&renId===id?'<input class="fn" value="'+esc(name)+'" maxlength="60" aria-label="Nama folder">':'<span class="fname">'+esc(name)+"</span>")
+   +'<span class="tag">'+n+"</span>"+(late?'<span class="tag warn">⚠ '+late+"</span>":"")
+   +(edit&&canEdit?'<span class="fa"><button type="button" class="btn sm" data-fe="'+esc(id)+'" title="Ubah nama folder" aria-label="Ubah nama folder">✎</button><button type="button" class="btn sm" data-fx="'+esc(id)+'" title="Hapus folder" aria-label="Hapus folder">🗑</button></span>':"")+"</div>";
+}
+function renderUn(un,msg){
+  var by={};un.forEach(function(x){var k=foldOf(x);(by[k]=by[k]||[]).push(x)});
+  if(!folders.length){$("un").innerHTML=(fErr?'<div class="err">'+esc(fErr)+"</div>":"")+(un.length?un.map(row).join(""):'<div class="empty">'+msg+"</div>");return}
+  var h=fErr?'<div class="err">'+esc(fErr)+"</div>":"";
+  folders.forEach(function(f){
+    var l=by[f.id]||[],open=!col[f.id];
+    h+=fhead(f.id,f.name,l.length,l.filter(isLate).length,true,open)+(open?'<div class="fb">'+(l.length?l.map(row).join(""):'<div class="empty">Kosong. Seret konten ke sini.</div>')+"</div>":"")+"</div>";
+  });
+  var n=by[""]||[],o=!col[""];
+  h+=fhead("","Tanpa folder",n.length,n.filter(isLate).length,false,o)+(o?'<div class="fb">'+(n.length?n.map(row).join(""):'<div class="empty">'+(un.length?"Semua konten sudah masuk folder.":msg)+"</div>")+"</div>":"")+"</div>";
+  $("un").innerHTML=h;
+}
+async function loadFolders(){
+  var d=[];
+  if(sb){
+    var r=await sb.from("folders").select("*").order("created_at",{ascending:true});
+    if(r.error)fErr="Folder belum aktif: jalankan schema.sql di Supabase ("+r.error.message+")";else{fErr="";d=r.data}
+  }else{try{d=JSON.parse(localStorage.getItem("cc-fold-v1"))}catch(e){}if(!Array.isArray(d))d=[]}
+  folders=d.map(function(f){return{id:String(f.id),name:f.name||"Folder"}});render();
+}
+$("nf").onclick=async function(){
+  var id;
+  if(sb){
+    var r=await sb.from("folders").insert({name:"Folder baru"}).select("id");
+    if(r.error){alert("Gagal membuat folder: "+r.error.message+"\n(Sudah menjalankan schema.sql?)");return}
+    id=String(r.data[0].id);await loadFolders();
+  }else{id=String(Date.now());folders.push({id:id,name:"Folder baru"});saveFold()}
+  col[id]=false;renId=id;render();focusRen();
+};
+async function renameFolder(id,v){
+  v=v.trim();var f=folders.find(function(x){return x.id===String(id)});
+  if(!f||!v||v===f.name){render();return}
+  f.name=v;render();
+  if(sb){var r=await sb.from("folders").update({name:v}).eq("id",id);if(r.error)alert("Gagal mengubah nama: "+r.error.message);await loadFolders()}
+  else saveFold();
+}
+async function delFolder(id){
+  var f=folders.find(function(x){return x.id===String(id)});
+  if(!f||!confirm("Hapus folder \""+f.name+"\"?\nIsinya tidak ikut terhapus, konten pindah ke \"Tanpa folder\"."))return;
+  if(sb){
+    await sb.from("items").update({folder_id:""}).eq("folder_id",id);
+    var r=await sb.from("folders").delete().eq("id",id);if(r.error)alert("Gagal menghapus folder: "+r.error.message);
+    await loadFolders();load();
+  }else{items.forEach(function(x){if(x.folder_id===id)x.folder_id=""});saveLocal();folders=folders.filter(function(x){return x.id!==String(id)});saveFold();render()}
+}
+$("un").addEventListener("keydown",function(e){
+  var i=e.target.closest&&e.target.closest(".fn");
+  if(i){
+    if(e.key==="Enter"){e.preventDefault();i.blur()}
+    else if(e.key==="Escape"){renId=null;render()}
+    e.stopPropagation();return;
+  }
+  var h=e.target.closest&&e.target.closest("[data-ft]");
+  if(h&&e.target===h&&(e.key==="Enter"||e.key===" ")){e.preventDefault();toggleFolder(h.dataset.ft)}
+});
+$("un").addEventListener("focusout",function(e){
+  var i=e.target.closest&&e.target.closest(".fn");if(!i||renId==null)return;
+  var id=renId;renId=null;renameFolder(id,i.value);
+});
+// Pindah ke folder (dari daftar, atau dari kalender: sekalian batal jadwal)
+async function moveFolder(id,fid){
+  if(!canEdit)return;var it=byId(id);if(!it)return;
+  var was=!!it.date;if(!was&&(it.folder_id||"")===fid)return;
+  it.folder_id=fid;it.date="";render();
+  if(!sb){saveLocal();return}
+  var r=await sb.from("items").update({folder_id:fid,date:NODATE}).eq("id",it.id);
+  if(r.error)alert("Gagal memindahkan: "+r.error.message+"\n(Sudah menjalankan schema.sql?)");
+  else if(was)await gsync({id:it.id});
+  load();
+}
+$("un").addEventListener("dragover",function(e){
+  if(!dragId||!canEdit)return;var f=e.target.closest(".fd");if(!f)return;
+  e.preventDefault();e.stopPropagation();e.dataTransfer.dropEffect="move";
+  if(overEl!==f){clearOver();overEl=f;f.classList.add("over")}
+});
+$("un").addEventListener("drop",function(e){
+  if(!dragId||!canEdit)return;var f=e.target.closest(".fd");if(!f)return;
+  e.preventDefault();e.stopPropagation();var id=dragId;endDrag();moveFolder(id,f.dataset.f);
+});
+
+/* ---------- link referensi (satu link per baris) ---------- */
+function rl(){
+  var l=$("refs").value.split(/\r?\n/).map(function(s){return s.trim()}).filter(function(s){return/^https?:\/\//.test(s)}),b=$("rlks");
+  b.innerHTML=l.map(function(u,i){var h=u;try{h=new URL(u).hostname.replace(/^www\./,"")}catch(e){}return'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+(i+1)+". "+esc(h)+" ↗</a>"}).join("");
+  b.style.display=l.length?"flex":"none";
+}
+$("refs").oninput=rl;
+if(!sb){loadReps();loadFolders()}
+
+
+/* ---------- timeline syuting (tabel "shoots", lihat schema-timeline.sql) ---------- */
+var tlGrp="d",tlUnOpen=false,shoots=[],tlEd=null,tlMode="w",tlCur=new Date(),tlCon={},tlLbl={},TLKEY="cc-shoots-v1",TLDAY=["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+function tlPd(k){var p=k.split("-");return new Date(+p[0],+p[1]-1,+p[2])}
+function tlTals(x){var o=[],m={};String(x.talent||"").split(",").forEach(function(t){t=t.trim();var k=t.toLowerCase();if(t&&!m[k]){m[k]=1;o.push(t)}});return o}
+function tlIni(n){var w=n.replace(/^dr\.?\s+/i,"").split(/\s+/);return(w[0][0]+(w[1]?w[1][0]:"")).toUpperCase()}
+function tlNorm(x){x.content_id=x.content_id==null?"":String(x.content_id);x.shoot_time=String(x.shoot_time||"").slice(0,5);x.talent=x.talent||"";return x}
+function tlSaveLocal(){try{localStorage.setItem(TLKEY,JSON.stringify(shoots))}catch(e){}}
+async function loadShoots(){
+  if(sb){
+    var r=await sb.from("shoots").select("*").order("shoot_date",{ascending:true});
+    if(r.error){shoots=[];$("tlerr").textContent="Gagal memuat timeline: "+r.error.message+" (sudah menjalankan schema-timeline.sql?)"}
+    else{shoots=r.data.map(tlNorm);$("tlerr").textContent=""}
+  }else{try{shoots=JSON.parse(localStorage.getItem(TLKEY))}catch(e){}if(!Array.isArray(shoots))shoots=[];shoots=shoots.map(tlNorm)}
+  if(view==="tl")tlRender();
+  if(view==="ed")edRender();   // jadwal syuting ikut tampil di kartu editing
+  if(TV)tvRender();
+}
+function tlRange(){
+  var a,b;
+  if(tlMode==="w"){a=new Date(tlCur);a.setDate(a.getDate()-((a.getDay()+6)%7));b=new Date(a);b.setDate(a.getDate()+6)}
+  else{a=new Date(tlCur.getFullYear(),tlCur.getMonth(),1);b=new Date(tlCur.getFullYear(),tlCur.getMonth()+1,0)}
+  return[a,b];
+}
+function tlAllTal(){var m={};shoots.forEach(function(x){tlTals(x).forEach(function(t){m[t.toLowerCase()]=t})});return m}
+function tlConf(){   // talent yang sama di tanggal+jam yang sama pada lebih dari satu jadwal
+  var m={},c={};
+  shoots.forEach(function(x){if(!x.shoot_time)return;tlTals(x).forEach(function(t){var k=x.shoot_date+"|"+x.shoot_time+"|"+t.toLowerCase();(m[k]=m[k]||[]).push(x.id)})});
+  Object.keys(m).forEach(function(k){if(m[k].length>1)m[k].forEach(function(id){c[id+"|"+k.split("|")[2]]=1})});
+  return c;
+}
+function tlLinks(it){
+  if(!it)return"";
+  var o=[],br=String(it.brief||"").trim(),rf=String(it.ref_links||"").split(/\r?\n/).map(function(u){return u.trim()}).filter(function(u){return/^https?:\/\//i.test(u)});
+  if(/^https?:\/\//i.test(br))o.push('<a href="'+esc(br)+'" target="_blank" rel="noopener">📄 Brief ↗</a>');
+  rf.forEach(function(u,i){var h=u;try{h=new URL(u).hostname.replace(/^www\./,"")}catch(e){}o.push('<a href="'+esc(u)+'" target="_blank" rel="noopener" title="'+esc(u)+'">🔗 Referensi'+(rf.length>1?" "+(i+1):"")+" · "+esc(h)+" ↗</a>")});
+  return'<div class="tl-lk">'+(o.length?o.join(""):'<span class="no">Belum ada link brief / referensi</span>')+"</div>";
+}
+function tlCard(x,cf,showDate){
+  var it=byId(x.content_id),k=it&&PK[it.pillar],t=tlTals(x),d=tlPd(x.shoot_date);
+  return'<div class="tl-card'+(k?" k-"+k:"")+'" role="button" tabindex="0" data-id="'+esc(x.id)+'">'
+   +(showDate?'<div class="tl-dt"><b>'+d.getDate()+"</b><small>"+MON[d.getMonth()].slice(0,3)+" · "+TLDAY[d.getDay()].slice(0,3)+"</small>"+(x.shoot_time?"<small><b style=\"font-size:13px;color:var(--tx)\">"+x.shoot_time+"</b></small>":"")+"</div>"
+     :'<span class="tl-tm'+(x.shoot_time?"":" none")+'">'+(x.shoot_time||"—")+"</span>")
+   +'<div class="tl-cb"><div class="tl-ct">'+esc(it?it.title:"(Konten sudah dihapus)")+"</div>"
+   +'<div class="tl-meta">'+(t.length?t.map(function(n){var bad=cf[x.id+"|"+n.toLowerCase()];return'<span class="tl-tal'+(bad?" cf":"")+'"'+(bad?' title="Bentrok: talent ini punya jadwal lain di jam yang sama"':"")+'><span class="tl-av">'+esc(tlIni(n))+"</span>"+esc(n)+(bad?" ⚠":"")+"</span>"}).join(""):'<span class="tag warn">Talent belum diisi</span>')
+   +(it&&it.pillar?'<span class="tag">'+esc(it.pillar)+"</span>":"")
+   +(it&&it.date?'<span class="tag">Posting '+esc(it.date.slice(8)+"/"+it.date.slice(5,7))+"</span>":"")
+   +(canEdit&&t.length?'<button type="button" class="btn sm wa" data-ws="'+esc(x.id)+'" title="Salin pesan jadwal syuting ini untuk dikirim ke talent lewat WhatsApp">Salin WA</button>':"")
+   +"</div>"+tlLinks(it)+"</div></div>";
+}
+function tlRender(){
+  var r=tlRange(),a=iso(r[0]),b=iso(r[1]),td=iso(new Date()),ft=$("tlftal").value;
+  $("tlttl").textContent=tlMode==="w"?r[0].getDate()+" "+MON[r[0].getMonth()].slice(0,3)+" – "+r[1].getDate()+" "+MON[r[1].getMonth()].slice(0,3)+" "+r[1].getFullYear():MON[tlCur.getMonth()]+" "+tlCur.getFullYear();
+  var tm=tlAllTal(),keys=Object.keys(tm).sort();
+  $("tlftal").innerHTML='<option value="">Semua talent</option>'+keys.map(function(k){return'<option value="'+esc(tm[k])+'">'+esc(tm[k])+"</option>"}).join("");
+  $("tlftal").value=keys.some(function(k){return tm[k]===ft})?ft:"";ft=$("tlftal").value;$("tlftal").classList.toggle("on",!!ft);
+  $("tltalList").innerHTML=keys.map(function(k){return'<option value="'+esc(tm[k])+'">'}).join("");
+  var cf=tlConf(),g={},
+  l=shoots.filter(function(x){return x.shoot_date>=a&&x.shoot_date<=b&&(!ft||tlTals(x).some(function(t){return t===ft}))}).sort(function(x,y){return x.shoot_date<y.shoot_date?-1:x.shoot_date>y.shoot_date?1:(x.shoot_time||"99:99")<(y.shoot_time||"99:99")?-1:1});
+  l.forEach(function(x){(g[x.shoot_date]=g[x.shoot_date]||[]).push(x)});
+  var nb=l.some(function(x){return tlTals(x).some(function(t){return cf[x.id+"|"+t.toLowerCase()]})});
+  $("tlsum").textContent=l.length?l.length+" jadwal syuting"+(nb?" · ⚠ ada talent bentrok":""):"";
+  var days=Object.keys(g).sort(),html="";
+  if(tlGrp==="t"){
+    var bt={};l.forEach(function(x){var t=tlTals(x);if(!t.length)t=["(Talent belum diisi)"];t.forEach(function(n){if(ft&&n!==ft)return;(bt[n]=bt[n]||[]).push(x)})});
+    html=Object.keys(bt).sort().map(function(n){
+      return'<div class="tl-day"><h3 class="tl-th"><span class="tl-av">'+esc(n.charAt(0)==="("?"?":tlIni(n))+"</span>"+esc(n)+" <small>"+bt[n].length+" jadwal</small>"+(canEdit&&n.charAt(0)!=="("?'<span class="sp"></span><button type="button" class="btn sm" data-wa="'+esc(n)+'" title="Salin pesan reminder untuk dikirim ke talent lewat WhatsApp">Salin reminder WA</button><button type="button" class="btn sm" data-tk="'+esc(n)+'" title="Salin link halaman khusus talent ini">Salin link talent</button>':"")+"</h3>"+bt[n].map(function(x){return tlCard(x,cf,true)}).join("")+"</div>";
+    }).join("");
+  }else html=days.map(function(k){
+    var d=tlPd(k);
+    return'<div class="tl-day'+(k===td?" today":"")+'"><h3 class="tl-dh"><span class="d">'+TLDAY[d.getDay()]+", "+d.getDate()+" "+MON[d.getMonth()]+"</span><small>"+g[k].length+" konten</small>"+(canEdit?'<button type="button" class="btn sm" data-wd="'+k+'" title="Salin daftar syuting hari ini untuk WhatsApp">Salin WA</button>':"")+"</h3>"+g[k].map(function(x){return tlCard(x,cf,false)}).join("")+"</div>";
+  }).join("");
+  $("tllist").innerHTML=html||'<div class="empty">Belum ada jadwal syuting'+(ft?" untuk "+esc(ft):"")+" di periode ini."+(canEdit?" Klik + Jadwal syuting untuk mulai.":"")+"</div>";
+  $("tlgd").setAttribute("aria-pressed",tlGrp==="d");$("tlgt").setAttribute("aria-pressed",tlGrp==="t");
+  var has={};shoots.forEach(function(x){has[x.content_id]=1});
+  var all=items.filter(function(x){return !has[String(x.id)]&&x.prog!=="Posted"}).sort(function(x,y){return(x.date||"9999")<(y.date||"9999")?-1:1}),
+  w=($("tluq").value||"").toLowerCase().split(/\s+/).filter(Boolean),
+  un=all.filter(function(x){var t=[x.title,x.pillar,x.date?x.date+" "+longDate(x.date):""].join(" ").toLowerCase();return w.every(function(k){return t.indexOf(k)>-1})});
+  $("tluc").textContent=all.length+" konten";
+  $("tlupn").style.display=tlUnOpen?"":"none";$("tlutg").setAttribute("aria-expanded",tlUnOpen);
+  $("tlun").innerHTML=un.length?un.map(function(x){
+    return'<div class="row"><span style="flex:1;min-width:0">'+esc(x.title)+"<br><small>"+esc(x.pillar||"–")+(x.date?" · posting "+esc(longDate(x.date)):" · belum dijadwalkan posting")+"</small></span>"+(canEdit?'<button class="btn sm" data-u="'+esc(x.id)+'">+ Jadwalkan</button>':"")+"</div>";
+  }).join(""):'<div class="empty">'+(all.length?"Tidak ada konten yang cocok.":"Semua konten sudah punya jadwal syuting.")+"</div>";
+  $("tladd").style.display=canEdit?"":"none";$("tllk").style.display=canEdit?"":"none";
+}
+function tlGo(n){if(tlMode==="w")tlCur.setDate(tlCur.getDate()+7*n);else tlCur=new Date(tlCur.getFullYear(),tlCur.getMonth()+n,1);tlRender()}
+$("tlprev").onclick=function(){tlGo(-1)};$("tlnext").onclick=function(){tlGo(1)};
+$("tltod").onclick=function(){tlCur=new Date();tlRender()};
+$("tlmw").onclick=function(){tlMode="w";$("tlmw").setAttribute("aria-pressed",true);$("tlmm").setAttribute("aria-pressed",false);tlRender()};
+$("tlmm").onclick=function(){tlMode="m";$("tlmm").setAttribute("aria-pressed",true);$("tlmw").setAttribute("aria-pressed",false);tlRender()};
+$("tlftal").onchange=tlRender;
+$("tlutg").onclick=function(){tlUnOpen=!tlUnOpen;tlRender();if(tlUnOpen)$("tluq").focus()};
+$("tluq").oninput=tlRender;
+$("tlgd").onclick=function(){tlGrp="d";tlRender()};$("tlgt").onclick=function(){tlGrp="t";tlRender()};
+$("tllist").onclick=function(e){
+  var w=e.target.closest("[data-wa]");if(w){tvCopy(w,tvText(w.dataset.wa));return}
+  var dd=e.target.closest("[data-wd]");if(dd){tvCopy(dd,tvTextDay(dd.dataset.wd));return}
+  var k=e.target.closest("[data-tk]");if(k){tvCopy(k,tvLink(k.dataset.tk));return}
+  var s=e.target.closest("[data-ws]");if(s){var y=shoots.find(function(z){return String(z.id)===String(s.dataset.ws)});if(y)tvCopy(s,tvTextOne(y));return}
+  if(e.target.closest("a"))return;var c=e.target.closest(".tl-card");if(c)tlOpen(c.dataset.id)};
+$("tllist").onkeydown=function(e){if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("tl-card")){e.preventDefault();tlOpen(e.target.dataset.id)}};
+$("tlun").onclick=function(e){var b=e.target.closest("[data-u]");if(b)tlOpen(null,b.dataset.u)};
+function tlConOpts(){
+  tlCon={};tlLbl={};
+  $("tlconList").innerHTML=items.filter(function(x){return x.prog!=="Posted"||tlEd!=null}).sort(function(a,c){return(c.date||"")<(a.date||"")?-1:1}).map(function(x){
+    var l=(x.date?x.date.slice(5)+" · ":"")+x.title;while(tlCon[l])l+=" ";tlCon[l]=String(x.id);tlLbl[x.id]=l;return'<option value="'+esc(l)+'">';
+  }).join("");
+}
+function tlOpen(id,cid){
+  var x=id?shoots.find(function(y){return String(y.id)===String(id)}):null;
+  if(!x&&!canEdit)return;
+  tlEd=x?x.id:null;tlConOpts();
+  $("tldh").textContent=!canEdit?"Detail jadwal syuting":x?"Edit jadwal syuting":"Jadwal syuting baru";
+  var it=byId(x?x.content_id:cid);
+  $("tlcon").value=it?(tlLbl[it.id]||it.title):"";
+  $("tldate").value=x?x.shoot_date:"";$("tltime").value=x?x.shoot_time:"";$("tltal").value=x?x.talent:"";
+  $("tlferr").textContent="";
+  [].forEach.call($("tlfm").querySelectorAll("input"),function(el){el.disabled=!canEdit});
+  $("tlsv").style.display=canEdit?"":"none";$("tldel").style.display=canEdit&&x?"":"none";$("tlcls").textContent=canEdit?"Batal":"Tutup";
+  tlTalQ();$("tldlg").showModal();
+}
+function tlTalQ(){   // tombol cepat: talent yang pernah dipakai
+  var m=tlAllTal(),have=tlTals({talent:$("tltal").value}).map(function(t){return t.toLowerCase()});
+  $("tltalQ").innerHTML=canEdit?Object.keys(m).sort().filter(function(k){return have.indexOf(k)<0}).map(function(k){return'<button type="button" data-t="'+esc(m[k])+'">+ '+esc(m[k])+"</button>"}).join(""):"";
+}
+$("tltalQ").onclick=function(e){var b=e.target.closest("[data-t]");if(!b)return;var v=$("tltal").value.trim().replace(/,$/,"");$("tltal").value=(v?v+", ":"")+b.dataset.t;tlTalQ()};
+$("tltal").oninput=tlTalQ;
+$("tltime").oninput=function(){var d=this.value.replace(/\D/g,"").slice(0,4);this.value=d.length>2?d.slice(0,2)+":"+d.slice(2):d};
+$("tltime").onblur=function(){var d=this.value.replace(/\D/g,"");if(d.length==3)d="0"+d;if(d.length>0&&d.length<=2)d=("0"+d).slice(-2)+"00";if(d.length!=4){this.value="";return}var h=+d.slice(0,2),m=+d.slice(2);this.value=(h>23||m>59)?"":d.slice(0,2)+":"+d.slice(2)};
+$("tlcls").onclick=function(){$("tldlg").close()};
+$("tladd").onclick=function(){tlOpen(null)};
+$("tllk").onclick=function(){tvCopy(this,location.href.split(/[?#]/)[0]+"?timeline=1")};
+async function tlSave(x,isNew){
+  var p={content_id:x.content_id,shoot_date:x.shoot_date,shoot_time:x.shoot_time,talent:x.talent};
+  if(!sb){if(isNew){x.id=String(Date.now());shoots.push(x)}tlSaveLocal();tlRender();return}
+  var r=isNew?await sb.from("shoots").insert(p):await sb.from("shoots").update(p).eq("id",x.id);
+  if(r.error)alert("Gagal menyimpan: "+r.error.message+"\n(Sudah menjalankan schema-timeline.sql?)");
+  loadShoots();
+}
+$("tldel").onclick=async function(){
+  if(tlEd==null||!confirm("Hapus jadwal syuting ini?"))return;
+  var id=tlEd;$("tldlg").close();
+  if(!sb){shoots=shoots.filter(function(y){return String(y.id)!==String(id)});tlSaveLocal();tlRender();return}
+  var r=await sb.from("shoots").delete().eq("id",id).select("id");
+  if(r.error)alert("Gagal menghapus: "+r.error.message);
+  else if(!r.data||!r.data.length)alert("Tidak terhapus karena izin hapus belum aktif. Jalankan schema-timeline.sql di Supabase.");
+  loadShoots();
+};
+$("tlfm").onsubmit=function(e){
+  e.preventDefault();if(!canEdit)return;$("tltime").onblur();
+  var q=$("tlcon").value,cid=tlCon[q]||tlCon[q.trim()]||"";
+  if(!cid){$("tlferr").textContent="Pilih konten dari daftar yang muncul saat mengetik.";$("tlcon").focus();return}
+  if(!$("tldate").value){$("tlferr").textContent="Tanggal syuting wajib diisi.";return}
+  var x=tlEd==null?{}:shoots.find(function(y){return String(y.id)===String(tlEd)});
+  x.content_id=cid;x.shoot_date=$("tldate").value;x.shoot_time=$("tltime").value;x.talent=tlTals({talent:$("tltal").value}).join(", ");
+  tlSave(x,tlEd==null);$("tldlg").close();
+};
+
+/* ---------- timeline editing (tabel "edits", lihat schema-editing.sql) ---------- */
+// Tiap jadwal: konten, tanggal mulai editing, deadline (opsional), editor (boleh banyak, pisah koma), status.
+var ES=["Belum mulai","Dikerjakan","Selesai"],ESC={"Belum mulai":"var(--p0)","Dikerjakan":"var(--p4)","Selesai":"var(--p6)"},EKEY="cc-edits-v1",
+edits=[],edEd=null,edCur=new Date(),edMode="w",edGrp="d",edUnOpen=false,edCon={},edLbl={};
+$("edstatus").innerHTML=ES.map(function(s){return"<option>"+s+"</option>"}).join("");
+$("edfst").innerHTML='<option value="">Semua status</option><option value="late">⚠ Telat</option>'+ES.map(function(s){return"<option>"+s+"</option>"}).join("");
+function edTals(x){return tlTals({talent:x.editor})}
+function edNorm(x){x.content_id=x.content_id==null?"":String(x.content_id);x.edit_date=String(x.edit_date||"").slice(0,10);x.due_date=x.due_date?String(x.due_date).slice(0,10):"";x.editor=x.editor||"";x.status=ES.indexOf(x.status)>-1?x.status:"Belum mulai";return x}
+function edLate(x){return !!x.due_date&&x.due_date<iso(new Date())&&x.status!=="Selesai"}
+function edSaveLocal(){try{localStorage.setItem(EKEY,JSON.stringify(edits))}catch(e){}}
+function edBy(id){return edits.find(function(y){return String(y.id)===String(id)})}
+function dm(k){return k.slice(8)+"/"+k.slice(5,7)}
+function edShoot(cid){return shoots.filter(function(s){return String(s.content_id)===String(cid)}).sort(function(a,c){return a.shoot_date<c.shoot_date?-1:1})[0]}
+function edEditors(){var m={};edits.forEach(function(x){edTals(x).forEach(function(t){m[t.toLowerCase()]=t})});return m}
+function edSuggest(){var m=edEditors();items.forEach(function(x){[x.pic_video,x.pic_design].forEach(function(n){n=(n||"").trim();if(n&&!m[n.toLowerCase()])m[n.toLowerCase()]=n})});return m}
+async function loadEdits(){
+  if(sb){
+    var r=await sb.from("edits").select("*").order("edit_date",{ascending:true});
+    if(r.error){edits=[];$("ederr").textContent="Gagal memuat timeline editing: "+r.error.message+" (sudah menjalankan schema-editing.sql?)"}
+    else{edits=r.data.map(edNorm);$("ederr").textContent=""}
+  }else{try{edits=JSON.parse(localStorage.getItem(EKEY))}catch(e){}if(!Array.isArray(edits))edits=[];edits=edits.map(edNorm)}
+  if(view==="ed")edRender();
+}
+function edRange(){
+  var a,b;
+  if(edMode==="w"){a=new Date(edCur);a.setDate(a.getDate()-((a.getDay()+6)%7));b=new Date(a);b.setDate(a.getDate()+6)}
+  else{a=new Date(edCur.getFullYear(),edCur.getMonth(),1);b=new Date(edCur.getFullYear(),edCur.getMonth()+1,0)}
+  return[a,b];
+}
+function edLinks(it){
+  if(!it)return"";
+  var o=tvLinks(it).map(function(a){return[(a[0]==="Brief"?"📄 ":"🔗 ")+a[0],a[1]]}),g=String(it.gdrive||"").trim();
+  if(/^https?:\/\//i.test(g))o.push(["📁 File konten",g]);
+  return'<div class="tl-lk">'+(o.length?o.map(function(a){return'<a href="'+esc(a[1])+'" target="_blank" rel="noopener">'+esc(a[0])+" ↗</a>"}).join(""):'<span class="no">Belum ada link brief / referensi / file</span>')+"</div>";
+}
+function edCard(x,showDate){
+  var it=byId(x.content_id),k=it&&PK[it.pillar],t=edTals(x),d=tlPd(x.edit_date),late=edLate(x),sh=edShoot(x.content_id),si=ES.indexOf(x.status);
+  return'<div class="tl-card'+(k?" k-"+k:"")+(late?" ed-late":"")+(x.status==="Selesai"?" ed-done":"")+'" role="button" tabindex="0" data-id="'+esc(x.id)+'">'
+   +(showDate?'<div class="tl-dt"><b>'+d.getDate()+"</b><small>"+MON[d.getMonth()].slice(0,3)+" · "+TLDAY[d.getDay()].slice(0,3)+"</small></div>":'<span class="ed-dot" style="--pc:'+ESC[x.status]+'" aria-hidden="true"></span>')
+   +'<div class="tl-cb"><div class="tl-ct">'+esc(it?it.title:"(Konten sudah dihapus)")+"</div>"
+   +'<div class="tl-meta">'
+   +(t.length?t.map(function(n){return'<span class="tl-tal"><span class="tl-av">'+esc(tlIni(n))+"</span>"+esc(n)+"</span>"}).join(""):'<span class="tag warn">Editor belum diisi</span>')
+   +(canEdit?'<select class="ed-st s'+si+'" data-es="'+esc(x.id)+'" aria-label="Status editing">'+ES.map(function(s){return"<option"+(s===x.status?" selected":"")+">"+s+"</option>"}).join("")+"</select>"
+     :'<span class="tag" style="border-color:'+ESC[x.status]+'">'+esc(x.status)+"</span>")
+   +(x.due_date?'<span class="tag'+(late?" warn":"")+'">'+(late?"⚠ Telat · ":"")+"Deadline "+dm(x.due_date)+"</span>":"")
+   +(it&&it.pillar?'<span class="tag">'+esc(it.pillar)+"</span>":"")
+   +(sh?'<span class="tag" title="Jadwal syuting">Syuting '+dm(sh.shoot_date)+"</span>":"")
+   +(it&&it.date?'<span class="tag">Posting '+dm(it.date)+"</span>":"")
+   +(canEdit?'<button type="button" class="btn sm wa" data-ws="'+esc(x.id)+'" title="Salin pesan jadwal editing ini untuk dikirim ke editor lewat WhatsApp">Salin WA</button>':"")
+   +"</div>"+edLinks(it)+"</div></div>";
+}
+function edText(x){
+  var it=byId(x.content_id),t=edTals(x),s="Halo "+(t.length?t.join(", "):"tim")+" 👋\nJadwal editing PowerPhysio:\n\n🎬 "+(it?it.title:"Konten")+"\n✂️ Mulai: "+longDate(x.edit_date);
+  if(x.due_date)s+="\n⏰ Deadline: "+longDate(x.due_date);
+  if(it&&it.date)s+="\n📅 Jadwal posting: "+longDate(it.date);
+  tvLinks(it).forEach(function(a){s+="\n"+(a[0]==="Brief"?"📄 ":"🔗 ")+a[0]+": "+a[1]});
+  if(it&&/^https?:\/\//i.test(String(it.gdrive||"").trim()))s+="\n📁 File konten: "+it.gdrive.trim();
+  return s+"\n\nTerima kasih! 🙌";
+}
+function edRender(){
+  var r=edRange(),a=iso(r[0]),b=iso(r[1]),td=iso(new Date()),fe=$("edfed").value,fs=$("edfst").value;
+  $("edttl").textContent=edMode==="w"?r[0].getDate()+" "+MON[r[0].getMonth()].slice(0,3)+" – "+r[1].getDate()+" "+MON[r[1].getMonth()].slice(0,3)+" "+r[1].getFullYear():MON[edCur.getMonth()]+" "+edCur.getFullYear();
+  var em=edEditors(),keys=Object.keys(em).sort();
+  $("edfed").innerHTML='<option value="">Semua editor</option>'+keys.map(function(k){return'<option value="'+esc(em[k])+'">'+esc(em[k])+"</option>"}).join("");
+  $("edfed").value=keys.some(function(k){return em[k]===fe})?fe:"";fe=$("edfed").value;
+  $("edfed").classList.toggle("on",!!fe);$("edfst").classList.toggle("on",!!fs);
+  var sg=edSuggest();$("ededitorList").innerHTML=Object.keys(sg).sort().map(function(k){return'<option value="'+esc(sg[k])+'">'}).join("");
+  // jadwal yang rentang mulai–deadline-nya menyentuh periode ini
+  var l=edits.filter(function(x){
+    var s=x.edit_date,e=x.due_date&&x.due_date>=s?x.due_date:s;
+    if(!(s<=b&&e>=a))return false;
+    if(fe&&!edTals(x).some(function(t){return t===fe}))return false;
+    if(fs==="late")return edLate(x);
+    return !fs||x.status===fs;
+  }).sort(function(x,y){return x.edit_date<y.edit_date?-1:x.edit_date>y.edit_date?1:(x.due_date||"9999")<(y.due_date||"9999")?-1:1});
+  var nl=l.filter(edLate).length,nd=l.filter(function(x){return x.status==="Selesai"}).length;
+  $("edsum").textContent=l.length?l.length+" jadwal editing · "+nd+" selesai"+(nl?" · ⚠ "+nl+" telat":""):"";
+  var html="";
+  if(edGrp==="e"){
+    var be={};l.forEach(function(x){var t=edTals(x);if(!t.length)t=["(Editor belum diisi)"];t.forEach(function(n){if(fe&&n!==fe)return;(be[n]=be[n]||[]).push(x)})});
+    html=Object.keys(be).sort().map(function(n){
+      return'<div class="tl-day"><h3 class="tl-th"><span class="tl-av">'+esc(n.charAt(0)==="("?"?":tlIni(n))+"</span>"+esc(n)+" <small>"+be[n].length+" jadwal</small></h3>"+be[n].map(function(x){return edCard(x,true)}).join("")+"</div>";
+    }).join("");
+  }else{
+    var g={};l.forEach(function(x){(g[x.edit_date]=g[x.edit_date]||[]).push(x)});
+    html=Object.keys(g).sort().map(function(k){
+      var d=tlPd(k);
+      return'<div class="tl-day'+(k===td?" today":"")+'"><h3 class="tl-dh"><span class="d">'+TLDAY[d.getDay()]+", "+d.getDate()+" "+MON[d.getMonth()]+"</span><small>"+g[k].length+" konten</small></h3>"+g[k].map(function(x){return edCard(x,false)}).join("")+"</div>";
+    }).join("");
+  }
+  $("edlist").innerHTML=html||'<div class="empty">Belum ada jadwal editing'+(fe?" untuk "+esc(fe):"")+" di periode ini."+(canEdit?" Klik + Jadwal editing untuk mulai.":"")+"</div>";
+  $("edgd").setAttribute("aria-pressed",edGrp==="d");$("edge").setAttribute("aria-pressed",edGrp==="e");
+  // konten yang belum punya jadwal editing
+  var has={};edits.forEach(function(x){has[x.content_id]=1});
+  var all=items.filter(function(x){return !has[String(x.id)]&&x.prog!=="Posted"}).sort(function(x,y){return(x.date||"9999")<(y.date||"9999")?-1:1}),
+  w=($("eduq").value||"").toLowerCase().split(/\s+/).filter(Boolean),
+  un=all.filter(function(x){var t=[x.title,x.pillar,x.date?x.date+" "+longDate(x.date):""].join(" ").toLowerCase();return w.every(function(q){return t.indexOf(q)>-1})});
+  $("educ").textContent=all.length+" konten";
+  $("edupn").style.display=edUnOpen?"":"none";$("edutg").setAttribute("aria-expanded",edUnOpen);
+  $("edun").innerHTML=un.length?un.map(function(x){
+    return'<div class="row"><span style="flex:1;min-width:0">'+esc(x.title)+"<br><small>"+esc(x.pillar||"–")+(x.date?" · posting "+esc(longDate(x.date)):" · belum dijadwalkan posting")+"</small></span>"+(canEdit?'<button class="btn sm" data-u="'+esc(x.id)+'">+ Jadwalkan</button>':"")+"</div>";
+  }).join(""):'<div class="empty">'+(all.length?"Tidak ada konten yang cocok.":"Semua konten sudah punya jadwal editing.")+"</div>";
+  $("edadd").style.display=canEdit?"":"none";
+}
+function edGo(n){if(edMode==="w")edCur.setDate(edCur.getDate()+7*n);else edCur=new Date(edCur.getFullYear(),edCur.getMonth()+n,1);edRender()}
+$("edprev").onclick=function(){edGo(-1)};$("ednext").onclick=function(){edGo(1)};
+$("edtod").onclick=function(){edCur=new Date();edRender()};
+$("edmw").onclick=function(){edMode="w";$("edmw").setAttribute("aria-pressed",true);$("edmm").setAttribute("aria-pressed",false);edRender()};
+$("edmm").onclick=function(){edMode="m";$("edmm").setAttribute("aria-pressed",true);$("edmw").setAttribute("aria-pressed",false);edRender()};
+$("edgd").onclick=function(){edGrp="d";edRender()};$("edge").onclick=function(){edGrp="e";edRender()};
+$("edfed").onchange=edRender;$("edfst").onchange=edRender;
+$("edutg").onclick=function(){edUnOpen=!edUnOpen;edRender();if(edUnOpen)$("eduq").focus()};
+$("eduq").oninput=edRender;
+$("edlist").onclick=function(e){
+  var s=e.target.closest("[data-ws]");if(s){var y=edBy(s.dataset.ws);if(y)tvCopy(s,edText(y));return}
+  if(e.target.closest("a,select"))return;
+  var c=e.target.closest(".tl-card");if(c)edOpen(c.dataset.id);
+};
+$("edlist").onkeydown=function(e){if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("tl-card")){e.preventDefault();edOpen(e.target.dataset.id)}};
+$("edlist").onchange=function(e){   // ganti status langsung dari kartu
+  var s=e.target.closest("[data-es]");if(!s||!canEdit)return;
+  var x=edBy(s.dataset.es);if(!x)return;x.status=s.value;edSave(x,false);
+};
+$("edun").onclick=function(e){var b=e.target.closest("[data-u]");if(b)edOpen(null,b.dataset.u)};
+function edConOpts(){
+  edCon={};edLbl={};
+  $("edconList").innerHTML=items.filter(function(x){return x.prog!=="Posted"||edEd!=null}).sort(function(a,c){return(c.date||"")<(a.date||"")?-1:1}).map(function(x){
+    var l=(x.date?x.date.slice(5)+" · ":"")+x.title;while(edCon[l])l+=" ";edCon[l]=String(x.id);edLbl[x.id]=l;return'<option value="'+esc(l)+'">';
+  }).join("");
+}
+function edHint(){   // info jadwal posting & syuting konten yang dipilih
+  var q=$("edcon").value,id=edCon[q]||edCon[q.trim()],it=id&&byId(id),p=[];
+  if(it){
+    if(it.date)p.push("Posting: "+longDate(it.date));
+    var sh=edShoot(id);if(sh)p.push("Syuting: "+longDate(sh.shoot_date)+(sh.shoot_time?" "+sh.shoot_time:""));
+    if(it.pic_video)p.push("PIC Produksi: "+it.pic_video);
+  }
+  $("edhint").textContent=p.join(" · ");
+}
+$("edcon").oninput=edHint;
+function edOpen(id,cid){
+  var x=id?edBy(id):null;if(!x&&!canEdit)return;
+  edEd=x?x.id:null;edConOpts();
+  $("eddh").textContent=!canEdit?"Detail jadwal editing":x?"Edit jadwal editing":"Jadwal editing baru";
+  var it=byId(x?x.content_id:cid);
+  $("edcon").value=it?(edLbl[it.id]||it.title):"";
+  $("eddate").value=x?x.edit_date:"";$("eddue").value=x?x.due_date:"";
+  $("ededitor").value=x?x.editor:(it&&it.pic_video||"");$("edstatus").value=x?x.status:"Belum mulai";
+  $("edferr").textContent="";edHint();
+  [].forEach.call($("edfm").querySelectorAll("input,select"),function(el){el.disabled=!canEdit});
+  $("edsv").style.display=canEdit?"":"none";$("eddel").style.display=canEdit&&x?"":"none";$("edcls").textContent=canEdit?"Batal":"Tutup";
+  edQ();$("eddlg").showModal();
+}
+function edQ(){   // tombol cepat: editor yang pernah dipakai + PIC produksi/brief
+  var m=edSuggest(),have=tlTals({talent:$("ededitor").value}).map(function(t){return t.toLowerCase()});
+  $("ededitorQ").innerHTML=canEdit?Object.keys(m).sort().filter(function(k){return have.indexOf(k)<0}).map(function(k){return'<button type="button" data-t="'+esc(m[k])+'">+ '+esc(m[k])+"</button>"}).join(""):"";
+}
+$("ededitorQ").onclick=function(e){var b=e.target.closest("[data-t]");if(!b)return;var v=$("ededitor").value.trim().replace(/,$/,"");$("ededitor").value=(v?v+", ":"")+b.dataset.t;edQ()};
+$("ededitor").oninput=edQ;
+$("edcls").onclick=function(){$("eddlg").close()};
+$("edadd").onclick=function(){edOpen(null)};
+async function edSave(x,isNew){
+  if(!sb){if(isNew){x.id=String(Date.now());edits.push(x)}edSaveLocal();edRender();return}
+  var p={content_id:x.content_id,edit_date:x.edit_date,due_date:x.due_date||null,editor:x.editor,status:x.status};
+  var r=isNew?await sb.from("edits").insert(p):await sb.from("edits").update(p).eq("id",x.id);
+  if(r.error)alert("Gagal menyimpan: "+r.error.message+"\n(Sudah menjalankan schema-editing.sql?)");
+  loadEdits();
+}
+$("eddel").onclick=async function(){
+  if(edEd==null||!confirm("Hapus jadwal editing ini?"))return;
+  var id=edEd;$("eddlg").close();
+  if(!sb){edits=edits.filter(function(y){return String(y.id)!==String(id)});edSaveLocal();edRender();return}
+  var r=await sb.from("edits").delete().eq("id",id).select("id");
+  if(r.error)alert("Gagal menghapus: "+r.error.message);
+  else if(!r.data||!r.data.length)alert("Tidak terhapus karena izin hapus belum aktif. Jalankan schema-editing.sql di Supabase.");
+  loadEdits();
+};
+$("edfm").onsubmit=function(e){
+  e.preventDefault();if(!canEdit)return;
+  var q=$("edcon").value,cid=edCon[q]||edCon[q.trim()]||"";
+  if(!cid){$("edferr").textContent="Pilih konten dari daftar yang muncul saat mengetik.";$("edcon").focus();return}
+  if(!$("eddate").value){$("edferr").textContent="Tanggal mulai editing wajib diisi.";return}
+  if($("eddue").value&&$("eddue").value<$("eddate").value){$("edferr").textContent="Deadline tidak boleh sebelum tanggal mulai.";return}
+  var x=edEd==null?{}:edBy(edEd);
+  x.content_id=cid;x.edit_date=$("eddate").value;x.due_date=$("eddue").value;x.editor=edTals({editor:$("ededitor").value}).join(", ");x.status=$("edstatus").value;
+  edSave(x,edEd==null);$("eddlg").close();
+};
+
+/* ---------- tampilan & reminder untuk talent ---------- */
+var TV=(new URLSearchParams(location.search).get("talent")||"").trim();
+if(TV){document.body.classList.add("tv");document.title="Jadwal Syuting · "+TV;$("vTalent").style.display=""}
+// Mode ?timeline=1: hanya tab Timeline Syuting, selalu hanya-lihat (walau browser sedang login)
+var TO=!TV&&new URLSearchParams(location.search).get("timeline")==="1";
+if(TO){document.body.classList.add("to");document.title="Jadwal Syuting · PowerPhysio";document.querySelector(".brand span").textContent="Jadwal Syuting";setView("tl")}
+function tvLink(n){return location.href.split(/[?#]/)[0]+"?talent="+encodeURIComponent(n)}
+function tvMine(n,fromToday){
+  var td=iso(new Date()),k=n.toLowerCase();
+  return shoots.filter(function(x){return(!fromToday||x.shoot_date>=td)&&tlTals(x).some(function(t){return t.toLowerCase()===k})}).sort(function(a,c){return a.shoot_date<c.shoot_date?-1:a.shoot_date>c.shoot_date?1:(a.shoot_time||"99:99")<(c.shoot_time||"99:99")?-1:1});
+}
+function tvLinks(it){
+  var o=[];if(!it)return o;
+  var br=String(it.brief||"").trim();if(/^https?:\/\//i.test(br))o.push(["Brief",br]);
+  var rf=String(it.ref_links||"").split(/\r?\n/).map(function(u){return u.trim()}).filter(function(u){return/^https?:\/\//i.test(u)});
+  rf.forEach(function(u,i){o.push(["Referensi"+(rf.length>1?" "+(i+1):""),u])});
+  return o;
+}
+function tvRender(){
+  if(!TV)return;
+  var td=iso(new Date()),tm=new Date();tm.setDate(tm.getDate()+1);var tmr=iso(tm),k=TV.toLowerCase(),
+  l=tvMine(TV,true),real=Object.keys(tlAllTal()).indexOf(k)>-1;
+  $("tvh").textContent="Halo, "+TV+" 👋";
+  $("tvp").textContent=l.length?"Ini jadwal syuting kamu yang akan datang ("+l.length+").":(shoots.length&&!real?"Nama ini belum ada di jadwal. Cek lagi link dari tim ya.":"Belum ada jadwal syuting yang akan datang. Nanti kami kabari ya.");
+  var g={};l.forEach(function(x){(g[x.shoot_date]=g[x.shoot_date]||[]).push(x)});
+  $("tvl").innerHTML=Object.keys(g).sort().map(function(d){
+    var dd=tlPd(d),lab=d===td?'<span class="b">Hari ini</span>':d===tmr?'<span class="b">Besok</span>':"";
+    return'<div class="tv-s">'+lab+TLDAY[dd.getDay()]+", "+dd.getDate()+" "+MON[dd.getMonth()]+" "+dd.getFullYear()+"</div>"+g[d].map(function(x){
+      var it=byId(x.content_id),w=tlTals(x).filter(function(t){return t.toLowerCase()!==k}),lk=tvLinks(it),kk=it&&PK[it.pillar];
+      return'<div class="tl-card tv-c'+(kk?" k-"+kk:"")+'" style="cursor:default"><span class="tl-tm'+(x.shoot_time?"":" none")+'" style="width:58px;font-size:16px">'+(x.shoot_time||"—")+"</span>"
+       +'<div class="tl-cb"><div class="tl-ct">'+esc(it?it.title:"(Konten)")+"</div>"
+       +(w.length?'<div class="tv-w">Bersama: '+w.map(esc).join(", ")+"</div>":"")
+       +'<div class="tl-lk">'+(lk.length?lk.map(function(a){return'<a href="'+esc(a[1])+'" target="_blank" rel="noopener">'+(a[0]==="Brief"?"📄 ":"🔗 ")+esc(a[0])+" ↗</a>"}).join(""):'<span class="no">Brief dan referensi menyusul</span>')+"</div></div></div>";
+    }).join("");
+  }).join("");
+}
+// Teks reminder siap kirim lewat WhatsApp (jadwal yang akan datang untuk satu talent)
+function tvText(n){
+  var l=tvMine(n,true),t="Halo "+n+" 👋\nReminder jadwal syuting PowerPhysio:\n";
+  if(!l.length)t+="\n(Belum ada jadwal yang akan datang.)\n";
+  l.forEach(function(x){
+    var it=byId(x.content_id),d=tlPd(x.shoot_date),w=tlTals(x).filter(function(a){return a.toLowerCase()!==n.toLowerCase()});
+    t+="\n📅 *"+TLDAY[d.getDay()]+", "+d.getDate()+" "+MON[d.getMonth()]+" "+d.getFullYear()+(x.shoot_time?" · "+x.shoot_time:"")+"*\n🎬 "+(it?it.title:"Konten")+(w.length?"\n👥 Bersama: "+w.join(", "):"");
+    tvLinks(it).forEach(function(a){t+="\n"+(a[0]==="Brief"?"📄 ":"🔗 ")+a[0]+": "+a[1]});
+    t+="\n";
+  });
+  return t+"\nLihat semua jadwal kamu: "+tvLink(n)+"\nSampai ketemu di lokasi ya! 🙌";
+}
+// Teks untuk satu jadwal syuting (dialamatkan ke semua talent di jadwal itu)
+function tvTextOne(x){
+  var it=byId(x.content_id),d=tlPd(x.shoot_date),t=tlTals(x),
+  s="Halo "+t.join(", ")+" 👋\nReminder jadwal syuting PowerPhysio:\n\n📅 *"+TLDAY[d.getDay()]+", "+d.getDate()+" "+MON[d.getMonth()]+" "+d.getFullYear()+(x.shoot_time?" · "+x.shoot_time:"")+"*\n🎬 "+(it?it.title:"Konten");
+  if(t.length>1)s+="\n👥 Talent: "+t.join(", ");
+  tvLinks(it).forEach(function(a){s+="\n"+(a[0]==="Brief"?"📄 ":"🔗 ")+a[0]+": "+a[1]});
+  return s+"\n\nSampai ketemu di lokasi ya! 🙌";
+}
+// Daftar syuting satu hari (jam, konten, talent, brief, referensi), tanpa kata-kata reminder
+function tvTextDay(k){
+  var d=tlPd(k),
+  l=shoots.filter(function(x){return x.shoot_date===k}).sort(function(a,c){return(a.shoot_time||"99:99")<(c.shoot_time||"99:99")?-1:1}),
+  t="*"+TLDAY[d.getDay()]+", "+d.getDate()+" "+MON[d.getMonth()]+" "+d.getFullYear()+"*";
+  l.forEach(function(x){
+    var it=byId(x.content_id),w=tlTals(x);
+    t+="\n\n"+(x.shoot_time?x.shoot_time+" · ":"")+(it?it.title:"Konten")+"\n👥 "+(w.length?w.join(", "):"(talent belum diisi)");
+    tvLinks(it).forEach(function(a){t+="\n"+(a[0]==="Brief"?"📄 ":"🔗 ")+a[0]+": "+a[1]});
+  });
+  return t;
+}
+function tvCopy(btn,txt){
+  var lbl=btn.textContent,ok=function(){btn.textContent="Tersalin ✓";setTimeout(function(){btn.textContent=lbl},1500)};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(ok,function(){prompt("Salin teks ini:",txt)});else prompt("Salin teks ini:",txt);
+}
+
+if(!sb){loadShoots();loadEdits()}   // harus setelah semua variabel timeline di atas dibuat
+
+/* ---------- login & mode lihat (Supabase) ---------- */
+// Tanpa login: kalender tampil tapi hanya bisa dilihat. Setelah login: bisa menambah, mengubah, dan menghapus.
+function showLogin(){$("err").textContent="";$("lg").showModal()}
+$("in").onclick=showLogin;
+$("lcls").onclick=function(){$("lg").close()};
+$("lf").onsubmit=async function(e){
+  e.preventDefault();$("err").textContent="";
+  var r=await sb.auth.signInWithPassword({email:$("em").value.trim(),password:$("pw").value});
+  if(r.error)$("err").textContent="Email atau password salah.";
+};
+$("out").onclick=function(){sb.auth.signOut()};
+function stIdle(){
+  if(!sb)return;
+  if(canEdit)setSt(gErr?"⚠ Calendar belum sinkron":who,!!gErr,gErr||"");
+  else setSt("Hanya lihat",0,"Masuk untuk menambah atau mengubah konten.");
+}
+function applyMode(){
+  document.body.classList.toggle("view",!canEdit);
+  $("add").style.display=$("exp").style.display=canEdit?"":"none";
+  $("add").style.display=canEdit&&view==="cal"?"":"none";$("trep").style.display=canEdit?"":"none";$("nf").style.display=canEdit?"":"none";if(!canEdit&&view==="rep")setView("cal");if(view==="tl")tlRender();if(view==="ed")edRender();
+  $("gall").style.display=sb&&canEdit?"":"none";
+  $("out").style.display=sb&&canEdit?"":"none";
+  $("in").style.display=sb&&!canEdit?"":"none";
+}
+async function live(){
+  await sb.removeAllChannels();
+  sb.channel("items-live").on("postgres_changes",{event:"*",schema:"public",table:"items"},load).on("postgres_changes",{event:"*",schema:"public",table:"reports"},loadReps).on("postgres_changes",{event:"*",schema:"public",table:"folders"},loadFolders).on("postgres_changes",{event:"*",schema:"public",table:"shoots"},loadShoots).on("postgres_changes",{event:"*",schema:"public",table:"edits"},loadEdits).subscribe();
+}
+function enter(edit,user){
+  mode=edit?"edit":"view";canEdit=edit;who=edit?user.email:"";
+  if($("dlg").open)$("dlg").close();if($("tldlg").open)$("tldlg").close();if($("eddlg").open)$("eddlg").close();
+  if(edit){if($("lg").open)$("lg").close();$("pw").value=""}
+  applyMode();stIdle();render();load();if(!TO){loadReps();loadFolders()}loadShoots();loadEdits();live();
+}
+renderFlt();applyMode();render();
+if(!sb){
+  // Label ini hanya muncul kalau belum terhubung ke database
+  setSt(wantDb?"Gagal terhubung ke database":"Belum terhubung ke database",1,"Data hanya tersimpan di browser ini dan tidak dibagikan ke tim.");
+  loadLocal();
+}else{
+  sb.auth.onAuthStateChange(function(ev,s){
+    setTimeout(function(){
+      var ed=!!s&&!TO;   // mode ?timeline=1 selalu hanya-lihat
+      if(mode===(ed?"edit":"view"))return;
+      enter(ed,s&&s.user);
+    },0);
+  });
+}
+</script>
+<script>
+(function(){
+if(typeof $!=="function"||typeof render!=="function"||!document.getElementById("leg")){alert("Rasio Pillar: blok ini harus ditempel SETELAH script utama, tepat sebelum </body>.");return}
+var KEY="cc-plans-v1",plans={},ch=null,warned=false,
+DEF={total:30,pct:{"Edukasi":25,"BTS":25,"Tips and Exercise":20,"Entertain":10,"Promotion":10,"Testimoni":10}};
+
+/* ---------- tampilan ---------- */
+var st=document.createElement("style");
+st.textContent=`
+.pr{background:var(--sf);border:1px solid var(--ln);border-radius:8px;margin-bottom:12px}
+.pr>summary{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 12px;cursor:pointer;list-style:none}
+.pr>summary::-webkit-details-marker{display:none}
+.pr>summary::before{content:"▸";color:var(--mu);font-size:12px;transition:transform .15s}
+.pr[open]>summary::before{transform:rotate(90deg)}
+.pr>summary:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+#prset{margin-left:auto}
+#prb{display:grid;gap:8px;padding:2px 12px 12px}
+.pb{display:grid;grid-template-columns:minmax(120px,210px) 1fr minmax(110px,auto);gap:12px;align-items:center;font-size:13px}
+.pb .nm,.prow .nm{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}
+.pb .nm i,.prow .nm i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--c)}
+.pb small,.prow small{color:var(--mu)}
+.pb .tr{height:8px;border-radius:99px;background:var(--bg);border:1px solid var(--ln);overflow:hidden}
+.pb .tr b{display:block;height:100%;background:var(--c)}
+.pb .st{text-align:right;font-variant-numeric:tabular-nums}
+.pb .st.ok{color:var(--p6);font-weight:600}
+.pb .st.ov{color:var(--late);font-weight:600}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) 84px 92px;gap:8px;align-items:center;font-size:13px}
+@media (max-width:640px){.pb{grid-template-columns:minmax(0,1fr) auto}.pb .tr{grid-column:1/-1;order:3}}`;
+document.head.appendChild(st);
+
+$("leg").insertAdjacentHTML("afterend",
+`<details class="pr" id="pr" open><summary><b>Rasio Pillar</b><span class="tag" id="prm"></span><span class="tag" id="prs"></span><button type="button" class="btn sm" id="prset" style="display:none">Atur rasio</button></summary><div id="prb"></div></details>`);
+document.body.insertAdjacentHTML("beforeend",
+`<dialog id="prdlg"><form id="prfm" method="dialog">
+  <h3>Rasio Pillar</h3>
+  <p class="empty" style="margin:0">Isi persentase tiap pillar. Jumlah konten per pillar dihitung otomatis dari target total konten per bulan.</p>
+  <div class="tl-two">
+    <label>Berlaku untuk<select id="prscope"></select></label>
+    <label>Target total konten per bulan<input type="number" id="prtot" min="1" step="1"></label>
+  </div>
+  <div id="prrows" style="display:grid;gap:6px"></div>
+  <div id="prsum" style="font-weight:600;font-size:13px"></div>
+  <div id="prerr" class="err"></div>
+  <div class="act">
+    <span><button type="button" class="btn" id="prreset" style="display:none">Kembalikan ke default</button></span>
+    <span><button type="button" class="btn" id="prcls">Batal</button> <button class="btn pri">Simpan</button></span>
+  </div>
+</form></dialog>`);
+
+/* ---------- hitung ---------- */
+function ymk(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")}
+function plFor(k){return plans[k]||plans["default"]||DEF}
+// Pembulatan "sisa terbesar": jumlah target per pillar selalu pas dengan total
+function plTarget(p){
+  var raw=PIL.map(function(q){return p.total*(+p.pct[q]||0)/100}),fl=raw.map(Math.floor),
+  want=Math.round(raw.reduce(function(a,b){return a+b},0)),have=fl.reduce(function(a,b){return a+b},0),r={};
+  raw.map(function(v,i){return[i,v-fl[i]]}).sort(function(a,b){return b[1]-a[1]}).slice(0,Math.max(0,want-have)).forEach(function(o){fl[o[0]]++});
+  PIL.forEach(function(q,i){r[q]=fl[i]});
+  return r;
+}
+
+/* ---------- panel di atas kalender (mengikuti bulan yang sedang dibuka) ---------- */
+function plRender(){
+  var k=ymk(cur),p=plFor(k),t=plTarget(p),c={},none=0,tot=0;
+  items.forEach(function(x){
+    if(!x.date||x.date.slice(0,7)!==k)return;
+    tot++;if(PK[x.pillar])c[x.pillar]=(c[x.pillar]||0)+1;else none++;
+  });
+  var sum=PIL.reduce(function(a,q){return a+t[q]},0);
+  $("prm").textContent=MON[cur.getMonth()]+" "+cur.getFullYear()+(plans[k]?" · rasio khusus bulan ini":"");
+  $("prs").textContent=tot+" terjadwal dari target "+sum;
+  $("prset").style.display=canEdit?"":"none";
+  $("prb").innerHTML=PIL.map(function(q){
+    var n=c[q]||0,g=t[q],d=g-n,pc=g?Math.min(100,n/g*100):(n?100:0);
+    return'<div class="pb" style="--c:var(--'+PK[q]+')"><span class="nm"><i></i>'+esc(q)+" <small>"+(+p.pct[q]||0)+"% · target "+g+"</small></span>"
+     +'<span class="tr"><b style="width:'+pc+'%"></b></span>'
+     +'<span class="st'+(d<0?" ov":!d?" ok":"")+'">'+n+" dari "+g+" · "+(d>0?"kurang "+d:d<0?"lebih "+(-d):"pas ✓")+"</span></div>";
+  }).join("");
+}
+
+/* ---------- simpan & muat ---------- */
+async function loadPlans(){
+  var d=null;
+  if(sb){
+    var r=await sb.from("plans").select("*");
+    if(!r.error){d={};r.data.forEach(function(x){d[x.month]={total:+x.total||0,pct:x.pct||{}}})}
+  }
+  if(!d){try{d=JSON.parse(localStorage.getItem(KEY))}catch(e){}}
+  plans=d&&typeof d==="object"?d:{};plRender();
+}
+async function plSave(k,v){   // v = null: hapus rasio khusus bulan itu
+  if(v)plans[k]=v;else delete plans[k];
+  try{localStorage.setItem(KEY,JSON.stringify(plans))}catch(e){}
+  plRender();
+  if(!sb)return;
+  var r=v?await sb.from("plans").upsert({month:k,total:v.total,pct:v.pct}):await sb.from("plans").delete().eq("month",k);
+  if(r.error&&!warned){warned=true;alert("Rasio tersimpan di browser ini saja, belum ke database tim: "+r.error.message+"\nJalankan file schema-pillar.sql di Supabase SQL Editor.")}
+}
+function watch(){   // sinkron langsung antar anggota tim
+  if(!sb)return;
+  try{if(ch)sb.removeChannel(ch);ch=sb.channel("plans-live").on("postgres_changes",{event:"*",schema:"public",table:"plans"},loadPlans).subscribe()}catch(e){}
+}
+
+/* ---------- dialog pengaturan ---------- */
+function plOpen(){
+  if(!canEdit)return;var k=ymk(cur);
+  $("prscope").innerHTML='<option value="default">Semua bulan (default)</option><option value="'+k+'">Hanya '+MON[cur.getMonth()]+" "+cur.getFullYear()+"</option>";
+  $("prscope").value=plans[k]?k:"default";
+  plFill();$("prdlg").showModal();
+}
+function plFill(){
+  var k=$("prscope").value,p=plans[k]||plans["default"]||DEF;
+  $("prtot").value=p.total;
+  $("prrows").innerHTML=PIL.map(function(q){
+    return'<div class="prow" style="--c:var(--'+PK[q]+')"><span class="nm"><i></i>'+esc(q)+'</span><input type="number" min="0" max="100" step="any" data-q="'+esc(q)+'" value="'+(+p.pct[q]||0)+'" aria-label="Persen '+esc(q)+'"><small data-c></small></div>';
+  }).join("");
+  $("prreset").style.display=k!=="default"&&plans[k]?"":"none";
+  $("prerr").textContent="";plCalc();
+}
+function plRead(){
+  var pct={},s=0;
+  [].forEach.call($("prrows").querySelectorAll("input"),function(i){var v=Math.max(0,parseFloat(i.value)||0);pct[i.dataset.q]=v;s+=v});
+  return{total:parseInt($("prtot").value)||0,pct:pct,sum:s};
+}
+function plCalc(){
+  var r=plRead(),t=plTarget(r),ok=Math.abs(r.sum-100)<.05;
+  [].forEach.call($("prrows").querySelectorAll(".prow"),function(w){w.querySelector("[data-c]").textContent="≈ "+t[w.querySelector("input").dataset.q]+" konten"});
+  $("prsum").textContent="Total: "+Math.round(r.sum*10)/10+"%"+(ok?" ✓":" (harus 100%)");
+  $("prsum").style.color=ok?"":"var(--late)";
+}
+$("prset").onclick=function(e){e.preventDefault();e.stopPropagation();plOpen()};
+$("prscope").onchange=plFill;
+$("prdlg").addEventListener("input",function(e){if(e.target.closest("#prrows,#prtot"))plCalc()});
+$("prcls").onclick=function(){$("prdlg").close()};
+$("prreset").onclick=function(){plSave($("prscope").value,null);$("prdlg").close()};
+$("prfm").onsubmit=function(e){
+  e.preventDefault();var r=plRead();
+  if(r.total<1){$("prerr").textContent="Target total konten per bulan minimal 1.";return}
+  if(Math.abs(r.sum-100)>=.05){$("prerr").textContent="Total persentase harus 100%. Sekarang "+Math.round(r.sum*10)/10+"%.";return}
+  plSave($("prscope").value,{total:r.total,pct:r.pct});$("prdlg").close();
+};
+
+/* ---------- sambungkan ke aplikasi ---------- */
+var _render=window.render;
+window.render=function(){_render.apply(this,arguments);plRender()};   // panel ikut diperbarui tiap kalender digambar ulang
+var _live=window.live;
+if(_live)window.live=async function(){await _live.apply(this,arguments);watch();loadPlans()};   // live() menghapus semua channel, jadi dipasang ulang
+loadPlans();watch();
+})();
+</script>
+<script>
+/* Shortcut: tombol "+ Timeline syuting" dan "+ Timeline editing" di jendela detail konten (dibuka dari kalender). */
+(function(){
+if(typeof $!=="function"||typeof fill!=="function"||typeof tlOpen!=="function"||typeof edOpen!=="function"||!$("dh")){alert("Shortcut timeline: blok ini harus ditempel SETELAH script utama, tepat sebelum </body>.");return}
+var css=document.createElement("style");
+css.textContent="#scbar{display:flex;flex-wrap:wrap;gap:8px}";
+document.head.appendChild(css);
+$("dh").insertAdjacentHTML("afterend",'<div id="scbar" style="display:none"><button type="button" class="btn sm" id="scs"></button><button type="button" class="btn sm" id="sce"></button></div>');
+
+function mine(a,id){return a.filter(function(x){return String(x.content_id)===String(id)})[0]}
+// Tombol hanya muncul untuk konten yang sudah tersimpan. Kalau jadwalnya sudah ada, tombol membuka jadwal itu (bukan membuat dobel).
+function sc(){
+  var it=canEdit&&editing!=null?byId(editing):null;
+  $("scbar").style.display=it?"":"none";if(!it)return;
+  var s=mine(shoots,it.id),e=mine(edits,it.id);
+  $("scs").textContent=s?"✎ Jadwal syuting "+dm(s.shoot_date):"+ Timeline syuting";
+  $("sce").textContent=e?"✎ Jadwal editing "+dm(e.edit_date)+(e.status==="Selesai"?" ✓":""):"+ Timeline editing";
+  $("scs").dataset.id=s?s.id:"";$("sce").dataset.id=e?e.id:"";
+}
+function wrap(n){
+  var f=window[n];if(typeof f!=="function")return;
+  window[n]=function(){var r=f.apply(this,arguments);if(r&&r.then)return r.then(function(v){sc();return v});sc();return r};
+}
+["fill","loadShoots","loadEdits","tlRender","edRender"].forEach(wrap);   // label ikut berubah setelah jadwal disimpan
+
+// Form jadwal dibuka di atas detail konten, jadi perubahan di detail konten tidak hilang
+function go(fn,id){if(editing==null)return;fn(id||null,id?undefined:editing)}
+$("scs").onclick=function(){go(tlOpen,this.dataset.id)};
+$("sce").onclick=function(){go(edOpen,this.dataset.id)};
+sc();
+})();
+</script>
+</body>
+</html>
